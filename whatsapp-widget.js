@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* WhatsApp Widget Styles */
         .wa-widget-container {
             position: fixed;
-            bottom: 110px;
+            bottom: 30px;
             right: 30px;
             z-index: 9999;
             font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
         /* Mobile adjustment */
         @media (max-width: 768px) {
             .wa-widget-container {
-                bottom: 78px;
+                bottom: 18px;
                 right: 16px;
             }
             .wa-trigger-btn {
