@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     portfolioGrid.parentNode.appendChild(loadMoreWrap);
 
     function getInitialLimit() {
-        return window.innerWidth <= 768 ? 6 : 12;
+        return window.innerWidth <= 768 ? 4 : 6;
     }
 
     function renderGrid(filter) {
@@ -289,6 +289,22 @@ document.addEventListener("DOMContentLoaded", () => {
     // INTERACTIVE PDF SLIDES SHOWCASE
     // ==========================================================================
     function initPdfViewer() {
+        const toggleBtn = document.getElementById("togglePdfDrawerBtn");
+        const drawerBody = document.getElementById("pdfDrawerBody");
+        if (toggleBtn && drawerBody) {
+            toggleBtn.addEventListener("click", () => {
+                const isHidden = drawerBody.hasAttribute("hidden");
+                if (isHidden) {
+                    drawerBody.removeAttribute("hidden");
+                    toggleBtn.setAttribute("aria-expanded", "true");
+                    toggleBtn.textContent = "إخفاء الشرائح ▲";
+                } else {
+                    drawerBody.setAttribute("hidden", "");
+                    toggleBtn.setAttribute("aria-expanded", "false");
+                    toggleBtn.textContent = "استعراض الـ 16 شريحة ▾";
+                }
+            });
+        }
         renderPdfThumbnails();
         updatePdfSlide(false);
     }

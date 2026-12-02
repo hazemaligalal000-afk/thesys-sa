@@ -4868,10 +4868,170 @@ html, body { overflow-x: hidden !important; }
     margin-top: 1.5rem;
 }
 
+/* =========================================================
+   Focused Flow: Compact Proof Strip, PDF Drawer & Direct Bar
+   ========================================================= */
+.stats-compact-section {
+    padding: 1.25rem 0 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.stats-compact-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.stat-compact-pill {
+    background: linear-gradient(155deg, rgba(10, 34, 64, 0.86), rgba(3, 20, 40, 0.94));
+    border: 1px solid rgba(128, 218, 251, 0.2);
+    border-radius: 16px;
+    padding: 1rem 1.15rem;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(0, 8, 20, 0.35);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.stat-compact-pill:hover {
+    border-color: rgba(128, 218, 251, 0.45);
+    transform: translateY(-2px);
+}
+
+.sc-num-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.15rem;
+    margin-bottom: 0.2rem;
+}
+
+.sc-num-wrap .stat-number {
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.sc-num-wrap .stat-suffix {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #34d399;
+    margin: 0;
+}
+
+.sc-lbl {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.compact-method-section .compact-points-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+}
+
+.compact-method-section .how-sub-point {
+    margin-bottom: 0;
+    padding: 0.85rem 1rem;
+}
+
+/* Collapsible PDF Executive Drawer */
+.presentation-compact {
+    padding: 2rem 0 4rem;
+}
+
+.pdf-drawer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    border-radius: 18px;
+}
+
+.pdf-drawer-copy h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0.25rem 0 0.35rem;
+}
+
+.pdf-drawer-copy p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.pdf-drawer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.pdf-drawer-body {
+    margin-top: 1.25rem;
+}
+
+.pdf-drawer-body[hidden] {
+    display: none !important;
+}
+
+/* Compact Contact Bar below FAQ */
+.compact-contact-bar {
+    margin-top: 2.5rem;
+    padding: 1.35rem 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    border-radius: 18px;
+}
+
+.ccb-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.5rem;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+}
+
+a.ccb-item:hover {
+    background: rgba(128, 218, 251, 0.08);
+}
+
+.ccb-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.ccb-item strong {
+    font-size: 0.98rem;
+    color: #80dafb;
+    font-weight: 700;
+}
+
+/* Balanced Executive Rhythm Padding */
+section:not(.hero-section):not(.stats-compact-section):not(.presentation-compact) {
+    padding: 4.5rem 0;
+}
+
 @media (max-width: 1024px) {
     .portfolio-studio-banner,
     .cs-grid {
         grid-template-columns: 1fr;
+    }
+    .stats-compact-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .pdf-drawer-bar {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 
@@ -4893,9 +5053,28 @@ html, body { overflow-x: hidden !important; }
     .cs-flow-arrow {
         display: none;
     }
+    .compact-contact-bar {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
 }
 
 @media (max-width: 768px) {
+    section:not(.hero-section):not(.stats-compact-section):not(.presentation-compact) {
+        padding: 3.25rem 0;
+    }
+    .stats-compact-strip {
+        gap: 0.65rem;
+    }
+    .stat-compact-pill {
+        padding: 0.85rem 0.65rem;
+    }
+    .sc-num-wrap .stat-number {
+        font-size: 1.5rem;
+    }
+    .pdf-drawer-bar {
+        padding: 1.25rem;
+    }
     .hero-art-bg img {
         opacity: 0.28;
     }
