@@ -693,7 +693,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initActiveNavHighlight();
 
     // ==========================================================================
-    // MULTI-STEP DISCOVERY FORM (ONBOARDING WIZARD)
+    // SMART 5-QUESTION LOGICAL QUALIFICATION WIZARD + NICHES INTERACTION
     // ==========================================================================
     const discoveryForm = document.getElementById("discoveryForm");
     const formSteps = document.querySelectorAll(".form-step");
@@ -702,22 +702,102 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevStepBtn = document.getElementById("prevStepBtn");
     const nextStepBtn = document.getElementById("nextStepBtn");
     const formSuccessMessage = document.getElementById("formSuccessMessage");
-    
+    const qualStepCounter = document.getElementById("qualStepCounter");
+    const qualLiveTrackBadge = document.getElementById("qualLiveTrackBadge");
+    const logicHintBox = document.getElementById("logicHintBox");
+
     let currentStep = 1;
-    const totalSteps = 3;
+    const totalSteps = 5;
+
+    const stepHeaderTags = {
+        1: "تحديد مجال ومنصة المتجر",
+        2: "فحص الجاهزية التشغيلية",
+        3: "تقييم المبيعات والميزانية",
+        4: "تحديد الهدف والاختناق",
+        5: "تأكيد الصلاحية واستلام الخطة"
+    };
+
+    function evaluateQualificationLogic() {
+        const readiness = document.getElementById("q2Readiness")?.value || "ready";
+        const spend = document.getElementById("brandSpend")?.value || "7.5k-35k";
+        const rev = document.getElementById("brandRev")?.value || "35k-185k";
+        const goal = document.getElementById("q4Goal")?.value || "scale-roas";
+        const decision = document.getElementById("q5Decision")?.value || "owner";
+
+        let track = "باقة إدارة التوسع الشاملة (A-Z)";
+        let tier = "مؤهل — أولوية متقدمة للشراكة ✓";
+        let hintText = "المسار المرشّح تلقائياً: <strong>باقة إدارة التوسع الشاملة (A-Z)</strong> — متجرك مؤهل لاختبارات القنوات المتعددة.";
+
+        if (readiness === "setup" || spend === "under-7.5k") {
+            track = "باقة التأسيس وفحص المتجر (CRO + تهيئة الإعلانات)";
+            tier = "تأهيل مبدئي — يوصى بتأسيس المتجر والتتبع أولاً 💡";
+            hintText = "تنبيه ذكي: بما أن المتجر في مرحلة التأسيس أو الميزانية المبدئية، نرشّح لك <strong>باقة التأسيس وفحص التحويل (CRO)</strong> لحماية رأس المال قبل ضخ الصرف.";
+        } else if ((spend === "35k-110k" || spend === "over-110k" || rev === "over-375k") && decision === "owner") {
+            track = "شراكة النمو المتقدمة والتوسع متعدد القنوات (VIP)";
+            tier = "أولوية قصوى — متجر مؤهل للتوسع السريع (VIP) ✓";
+            hintText = "تطابق مثالي: حجم مبيعاتك وميزانيتك مؤهلان مباشرةً لـ <strong>خطة التوسع المتقدمة</strong> وإدارة القنوات السريعة.";
+        } else if (readiness === "needs-cro" || goal === "fix-cvr" || goal === "fix-tracking") {
+            track = "إصلاح التتبع ومسار التحويل (CRO) + إطلاق حملات الأداء";
+            tier = "مؤهل للشراكة — يبدأ بتدقيق التحويل والتتبع ✓";
+            hintText = "المسار المرشّح تلقائياً: <strong>إصلاح التتبع ومسار الدفع أولاً</strong> لرفع العائد قبل زيادة الصرف الإعلاني.";
+        }
+
+        if (logicHintBox) {
+            logicHintBox.innerHTML = hintText;
+        }
+        return { track, tier };
+    }
+
+    // Niche cards in #niches -> pre-select niche and smooth-scroll to Q1
+    document.querySelectorAll("[data-select-niche]").forEach(card => {
+        card.addEventListener("click", () => {
+            document.querySelectorAll("[data-select-niche]").forEach(c => c.classList.remove("selected"));
+            card.classList.add("selected");
+            const nicheVal = card.getAttribute("data-select-niche");
+            const nicheSelect = document.getElementById("brandNiche");
+            if (nicheSelect && nicheVal) {
+                nicheSelect.value = nicheVal;
+            }
+            const startSec = document.getElementById("getting-started");
+            if (startSec) {
+                currentStep = 1;
+                updateFormSteps();
+                startSec.scrollIntoView({ behavior: "smooth" });
+            }
+        });
+    });
+
+    // Clickable option cards for Q1/Q2/Q4/Q5
+    document.querySelectorAll("[data-choice-target]").forEach(group => {
+        const targetId = group.getAttribute("data-choice-target");
+        const hiddenInput = document.getElementById(targetId);
+        group.querySelectorAll(".logic-choice-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                group.querySelectorAll(".logic-choice-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                if (hiddenInput) {
+                    hiddenInput.value = btn.getAttribute("data-val");
+                }
+                evaluateQualificationLogic();
+            });
+        });
+    });
+
+    ["brandRev", "brandSpend"].forEach(selId => {
+        const el = document.getElementById(selId);
+        if (el) el.addEventListener("change", evaluateQualificationLogic);
+    });
 
     function updateFormSteps() {
-        // Hide/Show steps
         formSteps.forEach(step => {
             step.classList.remove("active");
-            if (parseInt(step.getAttribute("data-step")) === currentStep) {
+            if (parseInt(step.getAttribute("data-step"), 10) === currentStep) {
                 step.classList.add("active");
             }
         });
 
-        // Update step dots
         stepDots.forEach(dot => {
-            const stepNum = parseInt(dot.getAttribute("data-step"));
+            const stepNum = parseInt(dot.getAttribute("data-step"), 10);
             dot.classList.remove("active", "completed");
             if (stepNum === currentStep) {
                 dot.classList.add("active");
@@ -726,21 +806,22 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Update progress bar
-        const progressPct = ((currentStep) / totalSteps) * 100;
-        progressBar.style.width = `${progressPct}%`;
+        const progressPct = (currentStep / totalSteps) * 100;
+        if (progressBar) progressBar.style.width = `${progressPct}%`;
+        if (qualStepCounter) qualStepCounter.textContent = `السؤال ${currentStep} من ${totalSteps}`;
+        if (qualLiveTrackBadge) qualLiveTrackBadge.textContent = stepHeaderTags[currentStep] || "";
 
-        // Update navigation buttons
         if (currentStep === 1) {
             prevStepBtn.style.display = "none";
-            nextStepBtn.textContent = "الخطوة التالية";
+            nextStepBtn.textContent = `التالي (سؤال 2 من ${totalSteps})`;
         } else if (currentStep === totalSteps) {
             prevStepBtn.style.display = "block";
-            nextStepBtn.textContent = "إرسال طلب الاستشارة المجانية";
+            nextStepBtn.textContent = "اعتماد التأهيل وإرسال الطلب ✓";
         } else {
             prevStepBtn.style.display = "block";
-            nextStepBtn.textContent = "الخطوة التالية";
+            nextStepBtn.textContent = `التالي (سؤال ${currentStep + 1} من ${totalSteps})`;
         }
+        evaluateQualificationLogic();
     }
 
     function validateStep(step) {
@@ -769,7 +850,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 try {
                     new URL(input.value);
                 } catch (_) {
-                    // Try adding http:// for common URL inputs
                     if(!input.value.startsWith('http://') && !input.value.startsWith('https://')) {
                         input.value = 'https://' + input.value;
                     } else {
@@ -783,76 +863,126 @@ document.addEventListener("DOMContentLoaded", () => {
         return valid;
     }
 
-    nextStepBtn.addEventListener("click", () => {
-        if (!validateStep(currentStep)) return;
+    if (nextStepBtn) {
+        nextStepBtn.addEventListener("click", () => {
+            if (!validateStep(currentStep)) return;
 
-        if (currentStep < totalSteps) {
-            currentStep++;
-            updateFormSteps();
-        } else {
-            // Form Submission logic
-            nextStepBtn.textContent = "جاري الإرسال...";
-            nextStepBtn.disabled = true;
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateFormSteps();
+            } else {
+                nextStepBtn.textContent = "جاري تحليل التأهيل والإرسال...";
+                nextStepBtn.disabled = true;
 
-            const brandName = document.getElementById('brandName').value.trim();
-            const brandUrl = document.getElementById('brandUrl').value.trim();
-            const brandRevSel = document.getElementById('brandRev');
-            const brandSpendSel = document.getElementById('brandSpend');
-            const brandEmail = document.getElementById('brandEmail').value.trim();
-            const brandWhatsApp = document.getElementById('brandWhatsApp').value.trim();
-            const brandBottleneck = document.getElementById('brandBottleneck').value.trim();
+                const nicheSel = document.getElementById("brandNiche");
+                const nicheLabel = nicheSel?.options[nicheSel.selectedIndex]?.text || "";
+                const platformVal = document.getElementById("q1Platform")?.value || "salla";
+                const platformNames = { salla: "سلة", zid: "زد", shopify: "شوبيفاي", custom: "تأسيس / خاص" };
+                const readinessVal = document.getElementById("q2Readiness")?.value || "ready";
+                const readinessNames = {
+                    ready: "مكتمل وجاهز للتوسع",
+                    "needs-cro": "يحتاج تحسين تحويل وبيكسل",
+                    setup: "في مرحلة التأسيس"
+                };
+                const goalVal = document.getElementById("q4Goal")?.value || "scale-roas";
+                const goalNames = {
+                    "scale-roas": "مضاعفة العائد الإعلاني (ROAS)",
+                    "fix-cvr": "رفع معدل التحويل وتقليل الترك",
+                    "scale-100k": "توسيع المبيعات فوق 100 ألف ر.س",
+                    "fix-tracking": "ضبط التتبع والبيكسل الخادمي"
+                };
+                const decisionVal = document.getElementById("q5Decision")?.value || "owner";
+                const decisionNames = {
+                    owner: "صاحب المتجر / متخذ القرار",
+                    manager: "مدير التسويق",
+                    exploring: "استكشاف مبدئي"
+                };
 
-            const revLabel = brandRevSel.options[brandRevSel.selectedIndex]?.text || brandRevSel.value;
-            const spendLabel = brandSpendSel.options[brandSpendSel.selectedIndex]?.text || brandSpendSel.value;
+                const brandName = document.getElementById('brandName').value.trim();
+                const brandUrl = document.getElementById('brandUrl').value.trim();
+                const brandRevSel = document.getElementById('brandRev');
+                const brandSpendSel = document.getElementById('brandSpend');
+                const brandEmail = document.getElementById('brandEmail').value.trim();
+                const brandWhatsApp = document.getElementById('brandWhatsApp').value.trim();
+                const brandBottleneck = document.getElementById('brandBottleneck').value.trim();
 
-            const waText = [
-                "السلام عليكم فريق SYS For Marketing، أرسلت طلب تدقيق ونمو عبر الموقع:",
-                `- الاسم / المتجر: ${brandName}`,
-                `- الرابط: ${brandUrl}`,
-                `- المبيعات الشهرية: ${revLabel}`,
-                `- ميزانية الإعلانات: ${spendLabel}`,
-                `- البريد: ${brandEmail}`,
-                `- الجوال: ${brandWhatsApp}`,
-                brandBottleneck ? `- أبرز تحدي: ${brandBottleneck}` : ""
-            ].filter(Boolean).join("\n");
+                const revLabel = brandRevSel.options[brandRevSel.selectedIndex]?.text || brandRevSel.value;
+                const spendLabel = brandSpendSel.options[brandSpendSel.selectedIndex]?.text || brandSpendSel.value;
+                const qualResult = evaluateQualificationLogic();
 
-            const waLink = document.getElementById("discoveryWhatsAppLink");
-            if (waLink) {
-                waLink.href = `https://wa.me/9660591414070?text=${encodeURIComponent(waText)}`;
+                const waText = [
+                    "السلام عليكم فريق SYS للتسويق، أتممت اختبار التأهيل الـ 5 من الموقع:",
+                    `• التقييم: ${qualResult.tier}`,
+                    `• المسار المرشّح: ${qualResult.track}`,
+                    `• 1) المجال والمنصة: ${nicheLabel} (${platformNames[platformVal] || platformVal})`,
+                    `• 2) الجاهزية التشغيلية: ${readinessNames[readinessVal] || readinessVal}`,
+                    `• 3) المبيعات والميزانية: ${revLabel} | إعلانات: ${spendLabel}`,
+                    `• 4) الهدف الأول: ${goalNames[goalVal] || goalVal}`,
+                    `• 5) الصلاحية: ${decisionNames[decisionVal] || decisionVal}`,
+                    `• الاسم / المتجر: ${brandName} (${brandUrl})`,
+                    `• الجوال: ${brandWhatsApp} | البريد: ${brandEmail}`,
+                    brandBottleneck ? `• ملاحظات: ${brandBottleneck}` : ""
+                ].filter(Boolean).join("\n");
+
+                const waLink = document.getElementById("discoveryWhatsAppLink");
+                if (waLink) {
+                    waLink.href = `https://wa.me/9660591414070?text=${encodeURIComponent(waText)}`;
+                }
+
+                const tierBadge = document.getElementById("qualTierBadge");
+                const summaryEl = document.getElementById("qualRecommendedSummary");
+                if (tierBadge) tierBadge.textContent = qualResult.tier;
+                if (summaryEl) {
+                    summaryEl.textContent = `بناءً على إجاباتك الـ 5 لمتجرك في مجال (${nicheLabel})، المسار الأنسب لك هو: «${qualResult.track}». أرسل بطاقة التأهيل مباشرة لفريقنا عبر واتساب لتأكيد موعد الفحص:`;
+                }
+
+                const formData = new FormData();
+                formData.append("_subject", "Qualified 5-Step Lead (thesys.sa)");
+                formData.append("Tier", qualResult.tier);
+                formData.append("Recommended Track", qualResult.track);
+                formData.append("Niche", nicheLabel);
+                formData.append("Platform", platformNames[platformVal] || platformVal);
+                formData.append("Readiness", readinessNames[readinessVal] || readinessVal);
+                formData.append("Monthly Revenue", revLabel);
+                formData.append("Ad Spend", spendLabel);
+                formData.append("Goal", goalNames[goalVal] || goalVal);
+                formData.append("Authority", decisionNames[decisionVal] || decisionVal);
+                formData.append("Brand Name", brandName);
+                formData.append("Website", brandUrl);
+                formData.append("Email", brandEmail);
+                formData.append("WhatsApp", brandWhatsApp);
+                formData.append("Notes", brandBottleneck);
+
+                fetch('/api/submit-form', {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                }).catch(() => {
+                    // Static hosting fallback
+                }).finally(() => {
+                    discoveryForm.style.display = "none";
+                    const prog = document.querySelector(".form-progress");
+                    const progHead = document.querySelector(".qual-progress-head");
+                    if (prog) prog.style.display = "none";
+                    if (progHead) progHead.style.display = "none";
+                    formSuccessMessage.style.display = "block";
+                    nextStepBtn.textContent = "اعتماد التأهيل وإرسال الطلب ✓";
+                    nextStepBtn.disabled = false;
+                });
             }
+        });
+    }
 
-            const formData = new FormData();
-            formData.append("_subject", "New Discovery Form Submission (thesys.sa)");
-            formData.append("Brand Name", brandName);
-            formData.append("Website", brandUrl);
-            formData.append("Monthly Revenue", revLabel);
-            formData.append("Ad Spend", spendLabel);
-            formData.append("Email", brandEmail);
-            formData.append("WhatsApp", brandWhatsApp);
-            formData.append("Bottleneck", brandBottleneck);
+    if (prevStepBtn) {
+        prevStepBtn.addEventListener("click", () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateFormSteps();
+            }
+        });
+    }
 
-            fetch('/api/submit-form', {
-                method: 'POST',
-                body: formData,
-                headers: { 'Accept': 'application/json' }
-            }).catch(() => {
-                // Static hosting fallback: WhatsApp handoff CTA is shown cleanly
-            }).finally(() => {
-                discoveryForm.style.display = "none";
-                document.querySelector(".form-progress").style.display = "none";
-                formSuccessMessage.style.display = "block";
-                nextStepBtn.textContent = "إرسال طلب الاستشارة المجانية";
-                nextStepBtn.disabled = false;
-            });
-        }
-    });
-
-    prevStepBtn.addEventListener("click", () => {
-        if (currentStep > 1) {
-            currentStep--;
-            updateFormSteps();
-        }
-    });
+    updateFormSteps();
 
     // ==========================================================================
     // HIRE ME DIRECT ADVISORY MODAL

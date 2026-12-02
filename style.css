@@ -2182,7 +2182,8 @@ footer {
 .progress-bar {
     position: absolute;
     top: 50%;
-    left: 0;
+    right: 0;
+    left: auto;
     height: 3px;
     background: var(--gradient-success);
     z-index: 1;
@@ -6136,5 +6137,226 @@ section:not(.hero-section):not(.stats-compact-section):not(.presentation-compact
     .ba-metric {
         font-size: 0.82rem;
         padding: 0.55rem 0.7rem;
+    }
+}
+
+/* =========================================================
+   Proven E-commerce Niches & 5-Question Qualification Logic
+   ========================================================= */
+.niches-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+}
+
+.niche-card {
+    text-align: right;
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-primary);
+    width: 100%;
+}
+
+.niche-card.selected {
+    border-color: #80dafb !important;
+    box-shadow: 0 18px 42px rgba(128, 218, 251, 0.2), 0 0 0 1px rgba(128, 218, 251, 0.45) !important;
+    background: linear-gradient(155deg, rgba(16, 48, 86, 0.92), rgba(3, 20, 40, 0.98)) !important;
+}
+
+.niche-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.niche-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(128, 218, 251, 0.1);
+    border: 1px solid rgba(128, 218, 251, 0.25);
+    color: #80dafb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.niche-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+}
+
+.niche-badge.emerald {
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.36);
+    color: #34d399;
+}
+
+.niche-badge.cyan {
+    background: rgba(128, 218, 251, 0.14);
+    border: 1px solid rgba(128, 218, 251, 0.36);
+    color: #80dafb;
+}
+
+.niche-card h3 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0.15rem 0 0;
+}
+
+.niche-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+}
+
+.niche-cta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #80dafb;
+    margin-top: 0.35rem;
+}
+
+/* 5-Question Qualification Wizard */
+.qual-wizard-container {
+    max-width: 780px;
+}
+
+.qual-progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #80dafb;
+}
+
+.qual-fit-pill {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(128, 218, 251, 0.12);
+    border: 1px solid rgba(128, 218, 251, 0.28);
+    color: #e2e8f0;
+}
+
+.logic-choice-grid {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.logic-choice-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.logic-choice-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.logic-choice-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.logic-choice-grid.cols-1 { grid-template-columns: 1fr; }
+
+.logic-choice-btn {
+    background: rgba(7, 30, 56, 0.78);
+    border: 1px solid rgba(128, 218, 251, 0.2);
+    border-radius: 12px;
+    padding: 0.8rem 0.9rem;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.logic-choice-btn:hover {
+    border-color: rgba(128, 218, 251, 0.5);
+    color: #ffffff;
+}
+
+.logic-choice-btn.active {
+    background: linear-gradient(145deg, rgba(128, 218, 251, 0.16), rgba(52, 211, 153, 0.1));
+    border-color: #80dafb;
+    color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(128, 218, 251, 0.35), 0 10px 24px rgba(0, 8, 20, 0.4);
+}
+
+.logic-choice-btn.logic-card {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.1rem;
+}
+
+.logic-choice-btn.logic-card strong {
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+.logic-choice-btn.logic-card span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.logic-hint-box {
+    margin-top: 1rem;
+    padding: 0.85rem 1.05rem;
+    border-radius: 12px;
+    background: rgba(52, 211, 153, 0.09);
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    color: #d1fae5;
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+.logic-hint-box strong { color: #34d399; }
+
+.qual-form-two-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+}
+
+.qual-tier-badge {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #34d399;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+    .niches-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .niches-grid,
+    .logic-choice-grid.cols-4,
+    .logic-choice-grid.cols-3,
+    .logic-choice-grid.cols-2,
+    .qual-form-two-cols {
+        grid-template-columns: 1fr;
+    }
+    .qual-progress-head {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
