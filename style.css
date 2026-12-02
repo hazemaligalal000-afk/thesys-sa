@@ -2946,8 +2946,8 @@ footer {
     background: var(--surface-card) !important;
     color: var(--text-primary) !important;
     border: 1px solid var(--glass-border) !important;
-    border-top: 3px solid rgba(128, 218, 251, 0.5) !important;
-    box-shadow: 0 12px 32px rgba(0, 8, 20, 0.45) !important;
+    border-top: 1px solid rgba(128, 218, 251, 0.3) !important;
+    box-shadow: 0 14px 36px rgba(0, 8, 20, 0.45) !important;
     transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.35s ease, box-shadow 0.35s ease !important;
 }
 
@@ -4593,6 +4593,288 @@ html, body { overflow-x: hidden !important; }
     border-radius: 10px;
 }
 
+/* =========================================================
+   Portfolio Editorial Banner & Executive Card Frames
+   ========================================================= */
+.portfolio-studio-banner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    background: linear-gradient(145deg, rgba(10, 36, 68, 0.85), rgba(3, 20, 40, 0.96)) !important;
+    border: 1px solid rgba(128, 218, 251, 0.24) !important;
+}
+
+.portfolio-studio-copy h3 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.65rem;
+    line-height: 1.35;
+}
+
+.portfolio-studio-copy p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+.portfolio-telemetry-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.pt-pill {
+    flex: 1 1 130px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(128, 218, 251, 0.16);
+    border-radius: 12px;
+    padding: 0.65rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.pt-pill strong {
+    color: #80dafb;
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.pt-pill span {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+}
+
+.portfolio-banner-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 18px 42px rgba(0, 8, 20, 0.5);
+}
+
+/* Card Executive Frame Bar & Sparkline Meta */
+.portfolio-thumbnail.motion-thumb {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0 10px 10px;
+}
+
+.pf-frame-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 6px 6px;
+    gap: 0.5rem;
+}
+
+.pf-frame-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pf-frame-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(128, 218, 251, 0.35);
+    display: block;
+}
+
+.pf-frame-dots i:first-child {
+    background: #34d399;
+}
+
+.pf-frame-tag {
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Mono', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.portfolio-thumbnail.motion-thumb img {
+    height: calc(100% - 28px);
+    min-height: 0;
+}
+
+.pf-meta-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.pf-meta-head .item-badge {
+    margin-bottom: 0 !important;
+}
+
+.pf-mini-viz {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(128, 218, 251, 0.14);
+    border-radius: 8px;
+    padding: 3px 6px;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   Case Studies Architectural Showcase & Visual Blueprints
+   ========================================================= */
+.cs-navigation {
+    flex-wrap: wrap;
+}
+
+.cs-nav-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.85rem 1.35rem;
+    border-radius: 14px;
+    text-align: right;
+    min-width: 205px;
+}
+
+.cs-nav-btn span {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-primary);
+}
+
+.cs-nav-btn em {
+    font-style: normal;
+    font-size: 0.76rem;
+    font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+    color: var(--text-muted);
+}
+
+.cs-nav-btn.active em {
+    color: #80dafb;
+}
+
+.cs-content-box {
+    padding: 2.5rem;
+    border-radius: 22px;
+}
+
+.cs-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.25rem;
+    align-items: start;
+}
+
+.cs-flow-strip {
+    display: flex;
+    align-items: stretch;
+    gap: 0.55rem;
+    margin-bottom: 1.75rem;
+    flex-wrap: nowrap;
+}
+
+.cs-flow-node {
+    flex: 1 1 0;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(128, 218, 251, 0.16);
+    border-radius: 12px;
+    padding: 0.65rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.cs-flow-node.cs-flow-warn {
+    border-color: rgba(248, 113, 113, 0.28);
+    background: rgba(248, 113, 113, 0.05);
+}
+
+.cs-flow-node.cs-flow-mid {
+    border-color: rgba(128, 218, 251, 0.3);
+    background: rgba(128, 218, 251, 0.06);
+}
+
+.cs-flow-node.cs-flow-win {
+    border-color: rgba(52, 211, 153, 0.36);
+    background: rgba(52, 211, 153, 0.08);
+}
+
+.cs-flow-step {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #80dafb;
+}
+
+.cs-flow-node.cs-flow-warn .cs-flow-step { color: #fca5a5; }
+.cs-flow-node.cs-flow-win .cs-flow-step { color: #34d399; }
+
+.cs-flow-node strong {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+}
+
+.cs-flow-arrow {
+    display: inline-flex;
+    align-items: center;
+    color: #80dafb;
+    font-weight: 700;
+    font-size: 1rem;
+    opacity: 0.75;
+}
+
+.cs-visual-card {
+    border-radius: 16px;
+    background: rgba(3, 20, 40, 0.75);
+    border: 1px solid rgba(128, 218, 251, 0.2);
+    padding: 0.55rem;
+    box-shadow: 0 18px 40px rgba(0, 8, 20, 0.55);
+}
+
+.cs-illus-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cs-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+}
+
+.cs-metrics-grid .cs-metric-widget {
+    padding: 1rem 0.75rem;
+}
+
+.cs-metrics-grid .cs-metric-num {
+    font-size: 1.35rem;
+}
+
+.cs-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .portfolio-studio-banner,
+    .cs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 900px) {
     .ba-grid,
     .flywheel-box {
@@ -4605,6 +4887,12 @@ html, body { overflow-x: hidden !important; }
     .bento-span-4 {
         grid-column: span 1;
     }
+    .cs-flow-strip {
+        flex-direction: column;
+    }
+    .cs-flow-arrow {
+        display: none;
+    }
 }
 
 @media (max-width: 768px) {
@@ -4616,6 +4904,18 @@ html, body { overflow-x: hidden !important; }
     }
     .exec-checkout-strip {
         gap: 0.35rem;
+    }
+    .portfolio-studio-banner {
+        padding: 1.35rem;
+    }
+    .cs-content-box {
+        padding: 1.35rem;
+    }
+    .cs-nav-btn {
+        width: 100%;
+    }
+    .cs-metrics-grid {
+        grid-template-columns: 1fr;
     }
     .ba-card,
     .flywheel-box {
