@@ -5021,9 +5021,71 @@ section:not(.hero-section):not(.stats-compact-section):not(.presentation-compact
     padding: 4.5rem 0;
 }
 
+/* =========================================================
+   Minimalist Visual Diagrams Studio & Scannable Chips
+   ========================================================= */
+.platform-features-compact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+    margin: 0.75rem 0 1.25rem;
+}
+
+.platform-features-compact li {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(128, 218, 251, 0.14);
+    border-radius: 10px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.84rem;
+    align-items: center;
+    margin-bottom: 0 !important;
+}
+
+.diagrams-dual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+}
+
+.diagram-studio-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dsc-head h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0.15rem 0 0;
+}
+
+.diagram-studio-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.timeline-diagram-box {
+    max-width: 820px;
+    margin: 0 auto 2rem;
+    padding: 1.15rem 1.5rem;
+    border-radius: 18px;
+}
+
+.timeline-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 @media (max-width: 1024px) {
     .portfolio-studio-banner,
-    .cs-grid {
+    .cs-grid,
+    .diagrams-dual-grid {
         grid-template-columns: 1fr;
     }
     .stats-compact-strip {
@@ -5062,6 +5124,15 @@ section:not(.hero-section):not(.stats-compact-section):not(.presentation-compact
 @media (max-width: 768px) {
     section:not(.hero-section):not(.stats-compact-section):not(.presentation-compact) {
         padding: 3.25rem 0;
+    }
+    .platform-features-compact {
+        grid-template-columns: 1fr;
+    }
+    .diagram-studio-card {
+        padding: 1.15rem;
+    }
+    .timeline-diagram-box {
+        padding: 0.85rem 0.65rem;
     }
     .stats-compact-strip {
         gap: 0.65rem;
