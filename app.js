@@ -880,10 +880,23 @@ document.addEventListener("DOMContentLoaded", () => {
             const [minRoas, maxRoas] = roasBenchmarks[roiStage] || [4.0, 6.0];
             const minRev = Math.round(budget * minRoas);
             const maxRev = Math.round(budget * maxRoas);
+            const midRev = Math.round((minRev + maxRev) / 2);
 
             roiEstRevenue.textContent = `${minRev.toLocaleString("en-US")} - ${maxRev.toLocaleString("en-US")} SAR`;
             roiEstRoas.textContent = `${minRoas.toFixed(1)}x - ${maxRoas.toFixed(1)}x`;
             roiChannels.textContent = channelMap[roiPlatform] || channelMap.salla;
+
+            const spendBar = document.getElementById("roiSpendBar");
+            const revBar = document.getElementById("roiRevBar");
+            const barSpendLbl = document.getElementById("roiBarSpendLbl");
+            const barRevLbl = document.getElementById("roiBarRevLbl");
+            if (spendBar && revBar && barSpendLbl && barRevLbl) {
+                barSpendLbl.textContent = `${budget.toLocaleString("en-US")} SAR`;
+                barRevLbl.textContent = `${midRev.toLocaleString("en-US")} SAR`;
+                const spendPct = Math.max(12, Math.min(35, Math.round((budget / midRev) * 100)));
+                spendBar.style.width = `${spendPct}%`;
+                revBar.style.width = `${Math.min(100, Math.round(68 + maxRoas * 4))}%`;
+            }
 
             document.querySelectorAll(".roi-preset-btn").forEach(b => {
                 b.classList.toggle("active", Number(b.getAttribute("data-budget")) === budget);
@@ -936,5 +949,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         updateRoiCalculator();
+    }
+
+    // Subtle mouse spotlight tracking on desktop cards
+    if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".glass-card, .platform-card, .package-card").forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+            });
+        });
     }
 });
