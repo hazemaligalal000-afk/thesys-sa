@@ -5082,6 +5082,88 @@ section:not(.hero-section):not(.stats-compact-section):not(.presentation-compact
     height: auto;
 }
 
+/* =========================================================
+   World-Class Motion Depth & Live SVG Conduit Telemetry
+   ========================================================= */
+.flow-beam-line {
+    animation: beamStream 1.6s linear infinite;
+}
+
+@keyframes beamStream {
+    to { stroke-dashoffset: -28; }
+}
+
+.hero-spark-line {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 6px rgba(128, 218, 251, 0.55));
+}
+
+.diagram-studio-card {
+    background: linear-gradient(155deg, rgba(10, 34, 64, 0.88), rgba(3, 20, 40, 0.96)) !important;
+    border: 1px solid rgba(128, 218, 251, 0.22) !important;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+.diagram-studio-card:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(128, 218, 251, 0.5) !important;
+    box-shadow: 0 24px 52px rgba(0, 8, 20, 0.65), 0 0 36px rgba(128, 218, 251, 0.12) !important;
+}
+
+.diagram-studio-svg,
+.portfolio-banner-svg,
+.cs-illus-svg,
+.platform-illus-svg {
+    transition: filter 0.35s ease;
+}
+
+.diagram-studio-card:hover .diagram-studio-svg,
+.portfolio-studio-banner:hover .portfolio-banner-svg,
+.cs-visual-card:hover .cs-illus-svg,
+.platform-card:hover .platform-illus-svg {
+    filter: drop-shadow(0 8px 24px rgba(128, 218, 251, 0.14));
+}
+
+.exec-panel {
+    position: relative;
+}
+
+.exec-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(128, 218, 251, 0.06) 50%, transparent 70%);
+    background-size: 220% 220%;
+    animation: heroSheen 6.5s ease-in-out infinite;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+@keyframes heroSheen {
+    0%, 100% { background-position: 200% 0; }
+    50% { background-position: -100% 0; }
+}
+
+.gradient-text {
+    background-size: 200% auto;
+    animation: gradShift 6s ease infinite;
+}
+
+@keyframes gradShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-beam-line,
+    .fly-flow,
+    .exec-panel::after,
+    .gradient-text {
+        animation: none !important;
+    }
+}
+
 @media (max-width: 1024px) {
     .portfolio-studio-banner,
     .cs-grid,

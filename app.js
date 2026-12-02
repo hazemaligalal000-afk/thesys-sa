@@ -368,18 +368,18 @@ document.addEventListener("DOMContentLoaded", () => {
         "kesraa": {
             badge: "السعودية • منصة زد + سناب شات",
             title: "متجر كسري عود (منصة زد): التوسع في قطاع العود والعطور الفاخرة بالسعودية",
-            challenge: "التموضع في سوق العطور الفاخرة شديد التنافسية في السعودية والخليج مع الحفاظ على ربحية عالية (ROAS يتجاوز 4.5x) وهوية العلامة التجارية.",
-            execution: "بناء مصفوفة اختبارات دقيقة عبر إعلانات سناب شات (Story Ads) وفيديوهات UGC عمودية تبرز فخامة التغليف، مع توحيد مسار الشراء على منصة زد وتفعيل Apple Pay بضغطة واحدة لمعالجة تسرب الطلبات.",
+            challenge: "التموضع في سوق العطور الفاخرة شديد التنافسية في السعودية والخليج مع الحفاظ على ربحية عالية وهوية فاخرة.",
+            execution: "مصفوفة اختبارات قصص سناب شات وفيديوهات عمودية تبرز فخامة التغليف، مع توحيد مسار الشراء على منصة زد وتفعيل آبل باي بضغطة واحدة.",
             results: "تحقيق مبيعات شهرية بقيمة 510,517 ريال سعودي من 1,770 طلباً مكتملاً، بعائد إعلاني موثق وصل إلى 5.99x على سناب شات.",
             portfolioFilter: "snapchat-tiktok",
             flowSteps: [
                 { step: "01 العائق", label: "تشتت الصرف وضعف إتمام السلة", tone: "warn" },
-                { step: "02 المنهجية", label: "UGC سناب شات + Apple Pay زد", tone: "mid" },
-                { step: "03 النتيجة", label: "510K SAR مبيعات وعائد 5.99x", tone: "win" }
+                { step: "02 المنهجية", label: "فيديوهات سناب + آبل باي على زد", tone: "mid" },
+                { step: "03 النتيجة", label: "510K ر.س مبيعات وعائد 5.99x", tone: "win" }
             ],
             metrics: [
-                { val: "510,517 SAR", lbl: "صافي المبيعات الشهرية" },
-                { val: "5.99x", lbl: "عائد سناب شات (ROAS)" },
+                { val: "510,517 ر.س", lbl: "صافي المبيعات الشهرية" },
+                { val: "5.99x", lbl: "عائد سناب شات" },
                 { val: "1,770", lbl: "طلب مكتمل على زد" }
             ],
             svg: `
@@ -398,9 +398,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     <!-- Top Header -->
                     <rect x="6" y="6" width="408" height="34" rx="16" fill="rgba(128,218,251,0.06)"/>
                     <circle cx="24" cy="23" r="4" fill="#34d399"/>
-                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono, monospace">KESRAA OUD • ZID SCALE BLUEPRINT</text>
-                    <rect x="316" y="13" width="84" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
-                    <text x="358" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Mono, monospace">5.99x ROAS</text>
+                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">كسري عود • مخطط التوسع على زد</text>
+                    <rect x="314" y="13" width="86" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
+                    <text x="357" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">عائد 5.99x</text>
 
                     <!-- Left Snap Story Vertical Card -->
                     <rect x="22" y="54" width="112" height="190" rx="14" fill="url(#csCardBg1)" stroke="rgba(128,218,251,0.28)"/>
@@ -411,17 +411,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     <rect x="67" y="83" width="22" height="9" rx="3" fill="#80dafb"/>
                     <circle cx="78" cy="121" r="14" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.5"/>
                     <text x="78" y="125" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">عود</text>
-                    <text x="78" y="168" text-anchor="middle" fill="#80dafb" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">UGC Snap Story</text>
+                    <text x="78" y="168" text-anchor="middle" fill="#80dafb" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">قصة سناب شات</text>
                     <rect x="34" y="182" width="88" height="22" rx="6" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.35)"/>
-                    <text x="78" y="196.5" text-anchor="middle" fill="#34d399" font-size="9" font-weight="700" font-family="IBM Plex Mono, monospace">CTR +2.8x</text>
+                    <text x="78" y="196.5" text-anchor="middle" fill="#34d399" font-size="9" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">نقر +2.8x</text>
                     <rect x="34" y="212" width="88" height="20" rx="6" fill="rgba(255,255,255,0.05)"/>
-                    <text x="78" y="225" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="IBM Plex Mono, monospace">Zid 1-Tap Pay</text>
+                    <text x="78" y="225" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">دفع زد بضغطة</text>
 
                     <!-- Right Trajectory Chart Panel -->
                     <rect x="148" y="54" width="252" height="190" rx="14" fill="url(#csCardBg1)" stroke="rgba(128,218,251,0.28)"/>
                     <text x="164" y="75" fill="#94a3b8" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">نمو المبيعات الشهرية (ريال سعودي)</text>
-                    <text x="164" y="96" fill="#ffffff" font-size="18" font-weight="800" font-family="IBM Plex Mono, monospace">510,517 SAR</text>
-                    <text x="320" y="94" fill="#34d399" font-size="10" font-weight="700" font-family="IBM Plex Mono, monospace">1,770 Orders</text>
+                    <text x="164" y="96" fill="#ffffff" font-size="17.5" font-weight="800" font-family="IBM Plex Sans Arabic, sans-serif">510,517 ر.س</text>
+                    <text x="320" y="94" fill="#34d399" font-size="10" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">1,770 طلب</text>
 
                     <!-- Chart Grid & Curve -->
                     <line x1="164" y1="120" x2="386" y2="120" stroke="rgba(128,218,251,0.08)"/>
@@ -435,36 +435,36 @@ document.addEventListener("DOMContentLoaded", () => {
                     <circle cx="384" cy="106" r="4.5" fill="#34d399" stroke="#ffffff" stroke-width="1.6"/>
 
                     <!-- Week Badges -->
-                    <text x="164" y="212" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Mono, monospace">W1: 104K</text>
-                    <text x="234" y="212" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Mono, monospace">W2: 198K</text>
-                    <text x="304" y="212" fill="#80dafb" font-size="8.5" font-family="IBM Plex Mono, monospace">W3: 345K</text>
-                    <text x="366" y="212" fill="#34d399" font-size="8.5" font-weight="700" font-family="IBM Plex Mono, monospace">510K</text>
+                    <text x="164" y="212" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">أ1: 104K</text>
+                    <text x="234" y="212" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">أ2: 198K</text>
+                    <text x="304" y="212" fill="#80dafb" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">أ3: 345K</text>
+                    <text x="364" y="212" fill="#34d399" font-size="8.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">510K</text>
 
                     <!-- Bottom Checkout Pill -->
                     <rect x="164" y="220" width="222" height="16" rx="5" fill="rgba(128,218,251,0.08)"/>
-                    <text x="275" y="231" text-anchor="middle" fill="#80dafb" font-size="8.5" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">ربط كامل: مدى + Apple Pay + تابي عبر بوابة زد</text>
+                    <text x="275" y="231" text-anchor="middle" fill="#80dafb" font-size="8.5" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">ربط كامل: مدى + آبل باي + تابي عبر زد</text>
                 </svg>
             `
         },
         "google-pmax": {
-            badge: "السعودية • منصة سلة + Google PMax",
-            title: "حملات جوجل Performance Max والبحث (متجر سلة)",
-            challenge: "مضاعفة حجم المبيعات من نية الشراء العالية في المواسم التنافسية مع منع تضخم تكلفة النقرة.",
-            execution: "تقسيم حملات PMax على جوجل حسب تصنيفات المنتجات في كتالوج سلة و Merchant Center، وعزل الكلمات السلبية وضبط استراتيجيات Target ROAS.",
+            badge: "السعودية • منصة سلة + إعلانات جوجل",
+            title: "حملات جوجل الذكية والبحث (متجر سلة)",
+            challenge: "مضاعفة المبيعات من نية الشراء العالية في المواسم مع منع تضخم تكلفة النقرة.",
+            execution: "تقسيم حملات التسوق على جوجل حسب تصنيفات كتالوج سلة، وعزل الكلمات السلبية وضبط استراتيجيات العائد المستهدف.",
             results: "تحقيق مبيعات بقيمة 124,198 ريال سعودي من إنفاق 12,126 ريال فقط، بعائد استثماري مذهل 10.24x على سلة.",
             portfolioFilter: "google",
             flowSteps: [
                 { step: "01 العائق", label: "هدر الصرف على كلمات غير شرائية", tone: "warn" },
-                { step: "02 المنهجية", label: "تقسيم Merchant Feed + عزل كلمات", tone: "mid" },
-                { step: "03 النتيجة", label: "124K SAR مبيعات بعائد 10.24x", tone: "win" }
+                { step: "02 المنهجية", label: "تقسيم الكتالوج + عزل الكلمات", tone: "mid" },
+                { step: "03 النتيجة", label: "124K ر.س مبيعات بعائد 10.24x", tone: "win" }
             ],
             metrics: [
-                { val: "10.24x", lbl: "عائد جوجل (ROAS)" },
-                { val: "124,198 SAR", lbl: "المبيعات المحققة" },
-                { val: "12,126 SAR", lbl: "الإنفاق الإعلاني" }
+                { val: "10.24x", lbl: "عائد جوجل المحقق" },
+                { val: "124,198 ر.س", lbl: "المبيعات المحققة" },
+                { val: "12,126 ر.س", lbl: "الإنفاق الإعلاني" }
             ],
             svg: `
-                <svg viewBox="0 0 420 265" class="cs-illus-svg" role="img" aria-label="رسم توضيحي لهيكلة حملات جوجل PMax على متجر سلة">
+                <svg viewBox="0 0 420 265" class="cs-illus-svg" role="img" aria-label="رسم توضيحي لهيكلة حملات جوجل على متجر سلة">
                     <defs>
                         <linearGradient id="csCardBg2" x1="0" y1="0" x2="1" y2="1">
                             <stop offset="0%" stop-color="#0d2e57"/>
@@ -474,31 +474,31 @@ document.addEventListener("DOMContentLoaded", () => {
                     <rect x="6" y="6" width="408" height="253" rx="16" fill="#031428" stroke="rgba(128,218,251,0.22)"/>
                     <rect x="6" y="6" width="408" height="34" rx="16" fill="rgba(128,218,251,0.06)"/>
                     <circle cx="24" cy="23" r="4" fill="#80dafb"/>
-                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono, monospace">SALLA • GOOGLE PMAX + SEARCH ENGINE</text>
-                    <rect x="316" y="13" width="84" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
-                    <text x="358" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Mono, monospace">10.24x ROAS</text>
+                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">سلة • محرك جوجل والبحث الذكي</text>
+                    <rect x="314" y="13" width="86" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
+                    <text x="357" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">عائد 10.24x</text>
 
                     <!-- Top Search Intent Box -->
                     <rect x="22" y="54" width="376" height="40" rx="10" fill="url(#csCardBg2)" stroke="rgba(128,218,251,0.28)"/>
                     <circle cx="42" cy="74" r="7" fill="none" stroke="#80dafb" stroke-width="1.8"/>
                     <line x1="47" y1="79" x2="52" y2="84" stroke="#80dafb" stroke-width="1.8" stroke-linecap="round"/>
-                    <text x="64" y="77" fill="#e2e8f0" font-size="10.5" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">نية شراء عالية: تقسيم كتالوج سلة إلى Merchant Asset Groups</text>
+                    <text x="64" y="77" fill="#e2e8f0" font-size="10" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">نية شراء عالية: تقسيم كتالوج سلة إلى مجموعات ربحية</text>
                     <rect x="328" y="64" width="58" height="20" rx="6" fill="rgba(128,218,251,0.12)"/>
-                    <text x="357" y="77" text-anchor="middle" fill="#80dafb" font-size="8.5" font-weight="700" font-family="IBM Plex Mono, monospace">tROAS</text>
+                    <text x="357" y="77" text-anchor="middle" fill="#80dafb" font-size="8.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">عائد ذكي</text>
 
                     <!-- Spend vs Revenue Bars Card -->
                     <rect x="22" y="106" width="236" height="138" rx="12" fill="url(#csCardBg2)" stroke="rgba(128,218,251,0.25)"/>
                     <text x="36" y="126" fill="#94a3b8" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">كفاءة الإنفاق مقابل العائد الصافي</text>
                     
-                    <text x="36" y="150" fill="#cbd5e1" font-size="9" font-family="IBM Plex Mono, monospace">Ad Spend: 12,126 SAR</text>
+                    <text x="36" y="150" fill="#cbd5e1" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">الإنفاق الإعلاني: 12,126 ر.س</text>
                     <rect x="36" y="157" width="206" height="14" rx="5" fill="rgba(255,255,255,0.06)"/>
                     <rect x="36" y="157" width="28" height="14" rx="5" fill="#80dafb"/>
 
-                    <text x="36" y="191" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Mono, monospace">Revenue: 124,198 SAR</text>
+                    <text x="36" y="191" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">المبيعات: 124,198 ر.س</text>
                     <rect x="36" y="198" width="206" height="16" rx="5" fill="rgba(255,255,255,0.06)"/>
                     <rect x="36" y="198" width="206" height="16" rx="5" fill="#34d399"/>
 
-                    <text x="36" y="232" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Mono, monospace">Multiplier Ratio: 1 : 10.24 SAR</text>
+                    <text x="36" y="232" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">معامل المضاعفة: 1 إلى 10.24 ريال</text>
 
                     <!-- Right Asset Segmentation Tiles -->
                     <rect x="270" y="106" width="128" height="138" rx="12" fill="url(#csCardBg2)" stroke="rgba(128,218,251,0.25)"/>
@@ -515,22 +515,22 @@ document.addEventListener("DOMContentLoaded", () => {
         "shopify": {
             badge: "توسع دولي • شوبيفاي بلس",
             title: "توسع شوبيفاي العالمي (أمريكا، بريطانيا، كندا)",
-            challenge: "استيعاب تدفقات الزيارات العالية جداً الناتجة عن الحملات الإعلانية بأمان دون اختناقات في صفحة الدفع أو تعثر بوابات السداد.",
-            execution: "ضبط هياكل المزايدة متعددة المستويات على ميتا (CBO) وجوجل PMax، وتحسين مسارات التحويل على الجوال مع دمج بوابات الدفع الدولية.",
-            results: "تحقيق مبيعات بقيمة £3.02M جنيه إسترليني خلال 7 أيام فقط مع الحفاظ على معدل تحويل متوازن 1.86%.",
+            challenge: "استيعاب تدفقات الزيارات العالية جداً دون اختناقات في صفحة الدفع أو تعثر بوابات السداد.",
+            execution: "ضبط هياكل المزايدة متعددة المستويات على ميتا وجوجل، وتحسين مسارات التحويل على الجوال مع بوابات الدفع الدولية.",
+            results: "تحقيق مبيعات بقيمة £3.02M جنيه إسترليني خلال 7 أيام فقط مع معدل تحويل متوازن 1.86%.",
             portfolioFilter: "stores",
             flowSteps: [
-                { step: "01 العائق", label: "اختناق الدفع عند ذروة الترافيك", tone: "warn" },
-                { step: "02 المنهجية", label: "Meta CBO + تسريع Checkout", tone: "mid" },
+                { step: "01 العائق", label: "اختناق الدفع عند ذروة الزيارات", tone: "warn" },
+                { step: "02 المنهجية", label: "ميتا + تسريع صفحة الدفع", tone: "mid" },
                 { step: "03 النتيجة", label: "£3.02M في 7 أيام • 24K+ طلب", tone: "win" }
             ],
             metrics: [
-                { val: "£3.02M GBP", lbl: "مبيعات 7 أيام" },
+                { val: "£3.02M", lbl: "مبيعات 7 أيام" },
                 { val: "1.86%", lbl: "معدل التحويل العام" },
                 { val: "24,000+", lbl: "طلب دولي منفذ" }
             ],
             svg: `
-                <svg viewBox="0 0 420 265" class="cs-illus-svg" role="img" aria-label="رسم توضيحي لتوسع متجر شوبيفاي عالميا وتحقيق 3.02 مليون جنيه في 7 أيام">
+                <svg viewBox="0 0 420 265" class="cs-illus-svg" role="img" aria-label="رسم توضيحي لتوسع متجر شوبيفاي عالمياً وتحقيق 3.02 مليون جنيه في 7 أيام">
                     <defs>
                         <linearGradient id="csCardBg3" x1="0" y1="0" x2="1" y2="1">
                             <stop offset="0%" stop-color="#0d2e57"/>
@@ -540,27 +540,27 @@ document.addEventListener("DOMContentLoaded", () => {
                     <rect x="6" y="6" width="408" height="253" rx="16" fill="#031428" stroke="rgba(128,218,251,0.22)"/>
                     <rect x="6" y="6" width="408" height="34" rx="16" fill="rgba(128,218,251,0.06)"/>
                     <circle cx="24" cy="23" r="4" fill="#34d399"/>
-                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono, monospace">SHOPIFY GLOBAL • 7-DAY SURGE</text>
-                    <rect x="316" y="13" width="84" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
-                    <text x="358" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Mono, monospace">£3.02M / 7D</text>
+                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">شوبيفاي العالمي • قفزة 7 أيام</text>
+                    <rect x="310" y="13" width="90" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
+                    <text x="355" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">£3.02M / أسبوع</text>
 
                     <!-- Market Region Pills -->
                     <rect x="22" y="54" width="118" height="44" rx="10" fill="url(#csCardBg3)" stroke="rgba(128,218,251,0.25)"/>
-                    <text x="81" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Mono, monospace">UK MARKET</text>
-                    <text x="81" y="88" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace">46% Share</text>
+                    <text x="81" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">السوق البريطاني</text>
+                    <text x="81" y="88" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">46% من المبيعات</text>
 
                     <rect x="151" y="54" width="118" height="44" rx="10" fill="url(#csCardBg3)" stroke="rgba(128,218,251,0.25)"/>
-                    <text x="210" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Mono, monospace">US MARKET</text>
-                    <text x="210" y="88" text-anchor="middle" fill="#80dafb" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace">38% Share</text>
+                    <text x="210" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">السوق الأمريكي</text>
+                    <text x="210" y="88" text-anchor="middle" fill="#80dafb" font-size="11" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">38% من المبيعات</text>
 
                     <rect x="280" y="54" width="118" height="44" rx="10" fill="url(#csCardBg3)" stroke="rgba(128,218,251,0.25)"/>
-                    <text x="339" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Mono, monospace">CANADA</text>
-                    <text x="339" y="88" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700" font-family="IBM Plex Mono, monospace">16% Share</text>
+                    <text x="339" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">السوق الكندي</text>
+                    <text x="339" y="88" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">16% من المبيعات</text>
 
                     <!-- 7-Day Daily Surge Bars -->
                     <rect x="22" y="110" width="376" height="134" rx="12" fill="url(#csCardBg3)" stroke="rgba(128,218,251,0.28)"/>
-                    <text x="38" y="131" fill="#94a3b8" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">تدفق الطلبات اليومي خلال ذروة الـ 7 أيام</text>
-                    <text x="382" y="131" text-anchor="end" fill="#34d399" font-size="10" font-weight="700" font-family="IBM Plex Mono, monospace">24,000+ Orders • 1.86% CVR</text>
+                    <text x="38" y="131" fill="#94a3b8" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">تدفق الطلبات اليومي خلال الـ 7 أيام</text>
+                    <text x="382" y="131" text-anchor="end" fill="#34d399" font-size="10" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">+24,000 طلب • تحويل 1.86%</text>
 
                     <g fill="rgba(128,218,251,0.35)">
                         <rect x="44" y="182" width="34" height="40" rx="5"/>
@@ -571,13 +571,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         <rect x="284" y="138" width="34" height="84" rx="5" fill="#34d399"/>
                         <rect x="332" y="132" width="34" height="90" rx="5" fill="#34d399"/>
                     </g>
-                    <text x="61" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Mono, monospace">D1</text>
-                    <text x="109" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Mono, monospace">D2</text>
-                    <text x="157" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Mono, monospace">D3</text>
-                    <text x="205" y="235" text-anchor="middle" fill="#80dafb" font-size="8" font-family="IBM Plex Mono, monospace">D4</text>
-                    <text x="253" y="235" text-anchor="middle" fill="#80dafb" font-size="8" font-family="IBM Plex Mono, monospace">D5</text>
-                    <text x="301" y="235" text-anchor="middle" fill="#34d399" font-size="8" font-family="IBM Plex Mono, monospace">D6</text>
-                    <text x="349" y="235" text-anchor="middle" fill="#34d399" font-size="8" font-weight="700" font-family="IBM Plex Mono, monospace">D7</text>
+                    <text x="61" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 1</text>
+                    <text x="109" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 2</text>
+                    <text x="157" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 3</text>
+                    <text x="205" y="235" text-anchor="middle" fill="#80dafb" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 4</text>
+                    <text x="253" y="235" text-anchor="middle" fill="#80dafb" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 5</text>
+                    <text x="301" y="235" text-anchor="middle" fill="#34d399" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 6</text>
+                    <text x="349" y="235" text-anchor="middle" fill="#34d399" font-size="8" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">يوم 7</text>
                 </svg>
             `
         }
@@ -1130,14 +1130,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function updateRoiCalculator() {
             const budget = Number(roiSlider.value);
-            roiReadout.textContent = `${budget.toLocaleString("en-US")} SAR`;
+            roiReadout.textContent = `${budget.toLocaleString("en-US")} ريال`;
 
             const [minRoas, maxRoas] = roasBenchmarks[roiStage] || [4.0, 6.0];
             const minRev = Math.round(budget * minRoas);
             const maxRev = Math.round(budget * maxRoas);
             const midRev = Math.round((minRev + maxRev) / 2);
 
-            roiEstRevenue.textContent = `${minRev.toLocaleString("en-US")} - ${maxRev.toLocaleString("en-US")} SAR`;
+            roiEstRevenue.textContent = `${minRev.toLocaleString("en-US")} - ${maxRev.toLocaleString("en-US")} ريال`;
             roiEstRoas.textContent = `${minRoas.toFixed(1)}x - ${maxRoas.toFixed(1)}x`;
             roiChannels.textContent = channelMap[roiPlatform] || channelMap.salla;
 
@@ -1146,8 +1146,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const barSpendLbl = document.getElementById("roiBarSpendLbl");
             const barRevLbl = document.getElementById("roiBarRevLbl");
             if (spendBar && revBar && barSpendLbl && barRevLbl) {
-                barSpendLbl.textContent = `${budget.toLocaleString("en-US")} SAR`;
-                barRevLbl.textContent = `${midRev.toLocaleString("en-US")} SAR`;
+                barSpendLbl.textContent = `${budget.toLocaleString("en-US")} ريال`;
+                barRevLbl.textContent = `${midRev.toLocaleString("en-US")} ريال`;
                 const spendPct = Math.max(12, Math.min(35, Math.round((budget / midRev) * 100)));
                 spendBar.style.width = `${spendPct}%`;
                 revBar.style.width = `${Math.min(100, Math.round(68 + maxRoas * 4))}%`;
