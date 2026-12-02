@@ -248,12 +248,21 @@ document.addEventListener('DOMContentLoaded', () => {
         /* Mobile adjustment */
         @media (max-width: 768px) {
             .wa-widget-container {
-                bottom: 100px;
-                right: 20px;
+                bottom: 78px;
+                right: 16px;
+            }
+            .wa-trigger-btn {
+                width: 50px;
+                height: 50px;
+            }
+            .wa-trigger-btn svg {
+                width: 26px;
+                height: 26px;
             }
             .wa-chat-window {
                 right: 0;
-                width: min(320px, calc(100vw - 40px));
+                bottom: 62px;
+                width: min(310px, calc(100vw - 32px));
             }
         }
     `;

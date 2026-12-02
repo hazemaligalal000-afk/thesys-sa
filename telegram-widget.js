@@ -178,12 +178,21 @@ document.addEventListener('DOMContentLoaded', () => {
         /* Mobile adjustment */
         @media (max-width: 768px) {
             .tg-widget-container {
-                bottom: 20px;
-                right: 20px;
+                bottom: 16px;
+                right: 16px;
+            }
+            .tg-trigger-btn {
+                width: 50px;
+                height: 50px;
+            }
+            .tg-trigger-btn svg {
+                width: 26px;
+                height: 26px;
             }
             .tg-chat-window {
                 right: 0;
-                width: min(320px, calc(100vw - 40px));
+                bottom: 62px;
+                width: min(310px, calc(100vw - 32px));
             }
         }
     `;

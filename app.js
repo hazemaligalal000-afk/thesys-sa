@@ -79,10 +79,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ==========================================================================
-    // PORTFOLIO GRID RENDERING & FILTERING
+    // PORTFOLIO GRID RENDERING, PAGINATION & FILTERING
     // ==========================================================================
+    let showAllInCategory = false;
+    const loadMoreWrap = document.createElement("div");
+    loadMoreWrap.className = "portfolio-load-more-wrap";
+    portfolioGrid.parentNode.appendChild(loadMoreWrap);
+
+    function getInitialLimit() {
+        return window.innerWidth <= 768 ? 6 : 12;
+    }
+
     function renderGrid(filter) {
         portfolioGrid.innerHTML = "";
+        loadMoreWrap.innerHTML = "";
         
         // Filter items
         filteredGridItems = filter === "all" 
@@ -94,17 +104,24 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        const limit = getInitialLimit();
+        const itemsToRender = showAllInCategory
+            ? filteredGridItems
+            : filteredGridItems.slice(0, limit);
+
         // Render card elements
-        filteredGridItems.forEach((item, index) => {
+        itemsToRender.forEach((item, index) => {
             const card = document.createElement("div");
             card.className = "portfolio-item glass-card";
             card.setAttribute("data-cat", item.category);
-            card.style.animation = `fadeUp 0.6s ease-out forwards ${index * 0.1}s`;
+            const delay = Math.min(index % limit, 8) * 0.04;
+            card.style.animation = `fadeUp 0.45s ease-out forwards ${delay}s`;
             card.innerHTML = `
                 <div class="portfolio-thumbnail motion-thumb">
                     <img src="${item.src}" alt="${item.title}" loading="lazy">
+                    <span class="mobile-zoom-chip">اضغط للتكبير ⤢</span>
                     <div class="motion-overlay">
-                        <span class="motion-icon">🔍</span>
+                        <span class="motion-icon">معاينة التفاصيل ⤢</span>
                     </div>
                 </div>
                 <div class="portfolio-meta">
@@ -119,6 +136,30 @@ document.addEventListener("DOMContentLoaded", () => {
             card.addEventListener("click", () => openLightbox(index));
             portfolioGrid.appendChild(card);
         });
+
+        if (!showAllInCategory && filteredGridItems.length > limit) {
+            const remaining = filteredGridItems.length - limit;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "portfolio-load-more-btn";
+            btn.innerHTML = `<span>عرض جميع الإثباتات (${filteredGridItems.length})</span><span dir="ltr">+${remaining}</span>`;
+            btn.addEventListener("click", () => {
+                showAllInCategory = true;
+                renderGrid(activeCategory);
+            });
+            loadMoreWrap.appendChild(btn);
+        } else if (showAllInCategory && filteredGridItems.length > limit) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "portfolio-load-more-btn";
+            btn.textContent = "عرض أقل ▲";
+            btn.addEventListener("click", () => {
+                showAllInCategory = false;
+                renderGrid(activeCategory);
+                document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+            });
+            loadMoreWrap.appendChild(btn);
+        }
     }
 
     function getCategoryName(cat) {
@@ -144,6 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
         e.target.classList.add("active");
         
         activeCategory = e.target.getAttribute("data-filter");
+        showAllInCategory = activeCategory !== "all";
         renderGrid(activeCategory);
     });
 
