@@ -383,67 +383,42 @@ document.addEventListener("DOMContentLoaded", () => {
                 { val: "1,770", lbl: "طلب مكتمل على زد" }
             ],
             svg: `
-                <svg viewBox="0 0 420 265" class="cs-illus-svg" role="img" aria-label="رسم توضيحي لنمو متجر كسري عود على منصة زد وسناب شات">
-                    <defs>
-                        <linearGradient id="csKesraaArea" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/>
-                            <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
-                        </linearGradient>
-                        <linearGradient id="csCardBg1" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#0d2e57"/>
-                            <stop offset="100%" stop-color="#041529"/>
-                        </linearGradient>
-                    </defs>
-                    <rect x="6" y="6" width="408" height="253" rx="16" fill="#031428" stroke="rgba(128,218,251,0.22)"/>
-                    <!-- Top Header -->
-                    <rect x="6" y="6" width="408" height="34" rx="16" fill="rgba(128,218,251,0.06)"/>
-                    <circle cx="24" cy="23" r="4" fill="#34d399"/>
-                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">كسري عود • مخطط التوسع على زد</text>
-                    <rect x="314" y="13" width="86" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
-                    <text x="357" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">عائد 5.99x</text>
-
-                    <!-- Left Snap Story Vertical Card -->
-                    <rect x="22" y="54" width="112" height="190" rx="14" fill="url(#csCardBg1)" stroke="rgba(128,218,251,0.28)"/>
-                    <rect x="34" y="66" width="88" height="8" rx="4" fill="rgba(255,255,255,0.14)"/>
-                    <rect x="34" y="66" width="60" height="8" rx="4" fill="#80dafb"/>
-                    <!-- Scent Bottle Emblem -->
-                    <rect x="52" y="92" width="52" height="58" rx="8" fill="rgba(128,218,251,0.09)" stroke="rgba(128,218,251,0.4)"/>
-                    <rect x="67" y="83" width="22" height="9" rx="3" fill="#80dafb"/>
-                    <circle cx="78" cy="121" r="14" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.5"/>
-                    <text x="78" y="125" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">عود</text>
-                    <text x="78" y="168" text-anchor="middle" fill="#80dafb" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">قصة سناب شات</text>
-                    <rect x="34" y="182" width="88" height="22" rx="6" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.35)"/>
-                    <text x="78" y="196.5" text-anchor="middle" fill="#34d399" font-size="9" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">نقر +2.8x</text>
-                    <rect x="34" y="212" width="88" height="20" rx="6" fill="rgba(255,255,255,0.05)"/>
-                    <text x="78" y="225" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">دفع زد بضغطة</text>
-
-                    <!-- Right Trajectory Chart Panel -->
-                    <rect x="148" y="54" width="252" height="190" rx="14" fill="url(#csCardBg1)" stroke="rgba(128,218,251,0.28)"/>
-                    <text x="164" y="75" fill="#94a3b8" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">نمو المبيعات الشهرية (ريال سعودي)</text>
-                    <text x="164" y="96" fill="#ffffff" font-size="17.5" font-weight="800" font-family="IBM Plex Sans Arabic, sans-serif">510,517 ر.س</text>
-                    <text x="320" y="94" fill="#34d399" font-size="10" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">1,770 طلب</text>
-
-                    <!-- Chart Grid & Curve -->
-                    <line x1="164" y1="120" x2="386" y2="120" stroke="rgba(128,218,251,0.08)"/>
-                    <line x1="164" y1="152" x2="386" y2="152" stroke="rgba(128,218,251,0.08)"/>
-                    <line x1="164" y1="184" x2="386" y2="184" stroke="rgba(128,218,251,0.08)"/>
-                    <path d="M164 196 L164 178 Q210 172 246 154 T318 130 L384 106 L384 196 Z" fill="url(#csKesraaArea)"/>
-                    <path d="M164 178 Q210 172 246 154 T318 130 L384 106" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
-                    <circle cx="164" cy="178" r="3.5" fill="#031428" stroke="#80dafb" stroke-width="2"/>
-                    <circle cx="246" cy="154" r="3.5" fill="#031428" stroke="#80dafb" stroke-width="2"/>
-                    <circle cx="318" cy="130" r="3.5" fill="#031428" stroke="#34d399" stroke-width="2"/>
-                    <circle cx="384" cy="106" r="4.5" fill="#34d399" stroke="#ffffff" stroke-width="1.6"/>
-
-                    <!-- Week Badges -->
-                    <text x="164" y="212" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">أ1: 104K</text>
-                    <text x="234" y="212" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">أ2: 198K</text>
-                    <text x="304" y="212" fill="#80dafb" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">أ3: 345K</text>
-                    <text x="364" y="212" fill="#34d399" font-size="8.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">510K</text>
-
-                    <!-- Bottom Checkout Pill -->
-                    <rect x="164" y="220" width="222" height="16" rx="5" fill="rgba(128,218,251,0.08)"/>
-                    <text x="275" y="231" text-anchor="middle" fill="#80dafb" font-size="8.5" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">ربط كامل: مدى + آبل باي + تابي عبر زد</text>
-                </svg>
+                <div class="cs-hybrid-stage">
+                    <img src="assets/images/sys-studio-growth.jpg" alt="نمو متجر كسري عود على منصة زد" class="cs-stage-bg">
+                    <div class="cs-stage-scrim" aria-hidden="true"></div>
+                    <div class="cs-stage-top">
+                        <span>كسري عود • منصة زد</span>
+                        <em>عائد 5.99x</em>
+                    </div>
+                    <div class="cs-stage-body">
+                        <div class="cs-stage-story">
+                            <span class="cs-st-tag">قصص سناب شات</span>
+                            <strong>إعلان عمودي + آبل باي</strong>
+                            <b>نقر +2.8x</b>
+                        </div>
+                        <div class="cs-stage-chart">
+                            <div class="cs-sc-head">
+                                <span>المبيعات الشهرية</span>
+                                <b>1,770 طلب</b>
+                            </div>
+                            <strong class="cs-sc-num">510,517 ر.س</strong>
+                            <svg viewBox="0 0 220 56" class="cs-sc-svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="csKGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#34d399" stop-opacity="0.38"/>
+                                        <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M2 54 L2 44 Q48 40 84 30 T152 16 L216 4 L216 54 Z" fill="url(#csKGrad)"/>
+                                <path d="M2 44 Q48 40 84 30 T152 16 L216 4" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
+                                <circle cx="216" cy="4" r="3.5" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+                            </svg>
+                            <div class="cs-sc-weeks">
+                                <span>أ1: 104K</span><span>أ2: 198K</span><span>أ3: 345K</span><b>510K</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             `
         },
         "google-pmax": {
@@ -464,52 +439,29 @@ document.addEventListener("DOMContentLoaded", () => {
                 { val: "12,126 ر.س", lbl: "الإنفاق الإعلاني" }
             ],
             svg: `
-                <svg viewBox="0 0 420 265" class="cs-illus-svg" role="img" aria-label="رسم توضيحي لهيكلة حملات جوجل على متجر سلة">
-                    <defs>
-                        <linearGradient id="csCardBg2" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#0d2e57"/>
-                            <stop offset="100%" stop-color="#041529"/>
-                        </linearGradient>
-                    </defs>
-                    <rect x="6" y="6" width="408" height="253" rx="16" fill="#031428" stroke="rgba(128,218,251,0.22)"/>
-                    <rect x="6" y="6" width="408" height="34" rx="16" fill="rgba(128,218,251,0.06)"/>
-                    <circle cx="24" cy="23" r="4" fill="#80dafb"/>
-                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">سلة • محرك جوجل والبحث الذكي</text>
-                    <rect x="314" y="13" width="86" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
-                    <text x="357" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">عائد 10.24x</text>
-
-                    <!-- Top Search Intent Box -->
-                    <rect x="22" y="54" width="376" height="40" rx="10" fill="url(#csCardBg2)" stroke="rgba(128,218,251,0.28)"/>
-                    <circle cx="42" cy="74" r="7" fill="none" stroke="#80dafb" stroke-width="1.8"/>
-                    <line x1="47" y1="79" x2="52" y2="84" stroke="#80dafb" stroke-width="1.8" stroke-linecap="round"/>
-                    <text x="64" y="77" fill="#e2e8f0" font-size="10" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">نية شراء عالية: تقسيم كتالوج سلة إلى مجموعات ربحية</text>
-                    <rect x="328" y="64" width="58" height="20" rx="6" fill="rgba(128,218,251,0.12)"/>
-                    <text x="357" y="77" text-anchor="middle" fill="#80dafb" font-size="8.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">عائد ذكي</text>
-
-                    <!-- Spend vs Revenue Bars Card -->
-                    <rect x="22" y="106" width="236" height="138" rx="12" fill="url(#csCardBg2)" stroke="rgba(128,218,251,0.25)"/>
-                    <text x="36" y="126" fill="#94a3b8" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">كفاءة الإنفاق مقابل العائد الصافي</text>
-                    
-                    <text x="36" y="150" fill="#cbd5e1" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">الإنفاق الإعلاني: 12,126 ر.س</text>
-                    <rect x="36" y="157" width="206" height="14" rx="5" fill="rgba(255,255,255,0.06)"/>
-                    <rect x="36" y="157" width="28" height="14" rx="5" fill="#80dafb"/>
-
-                    <text x="36" y="191" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">المبيعات: 124,198 ر.س</text>
-                    <rect x="36" y="198" width="206" height="16" rx="5" fill="rgba(255,255,255,0.06)"/>
-                    <rect x="36" y="198" width="206" height="16" rx="5" fill="#34d399"/>
-
-                    <text x="36" y="232" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">معامل المضاعفة: 1 إلى 10.24 ريال</text>
-
-                    <!-- Right Asset Segmentation Tiles -->
-                    <rect x="270" y="106" width="128" height="138" rx="12" fill="url(#csCardBg2)" stroke="rgba(128,218,251,0.25)"/>
-                    <text x="334" y="125" text-anchor="middle" fill="#80dafb" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">توزيع الميزانية الذكي</text>
-                    <rect x="282" y="136" width="104" height="26" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.32)"/>
-                    <text x="334" y="152" text-anchor="middle" fill="#ffffff" font-size="8.8" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">الأكثر ربحية • 62%</text>
-                    <rect x="282" y="170" width="104" height="26" rx="6" fill="rgba(128,218,251,0.12)" stroke="rgba(128,218,251,0.3)"/>
-                    <text x="334" y="186" text-anchor="middle" fill="#e2e8f0" font-size="8.8" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">جمل البحث • 26%</text>
-                    <rect x="282" y="204" width="104" height="26" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(148,163,184,0.25)"/>
-                    <text x="334" y="220" text-anchor="middle" fill="#94a3b8" font-size="8.8" font-weight="600" font-family="IBM Plex Sans Arabic, sans-serif">إعادة الاستهداف • 12%</text>
-                </svg>
+                <div class="cs-hybrid-stage">
+                    <img src="assets/images/sys-ecosystem-art.jpg" alt="حملات جوجل الذكية على متجر سلة" class="cs-stage-bg">
+                    <div class="cs-stage-scrim" aria-hidden="true"></div>
+                    <div class="cs-stage-top">
+                        <span>سلة • محرك جوجل الذكي</span>
+                        <em>عائد 10.24x</em>
+                    </div>
+                    <div class="cs-pmax-bars">
+                        <div class="cs-pb-row">
+                            <div class="cs-pb-head"><span>الإنفاق الإعلاني</span><b>12,126 ر.س</b></div>
+                            <div class="cs-pb-track"><i class="cyan" style="width: 14%;"></i></div>
+                        </div>
+                        <div class="cs-pb-row">
+                            <div class="cs-pb-head"><span>صافي المبيعات المحققة</span><b class="emerald">124,198 ر.س</b></div>
+                            <div class="cs-pb-track"><i class="emerald" style="width: 100%;"></i></div>
+                        </div>
+                    </div>
+                    <div class="cs-split-pills">
+                        <div class="cs-sp-pill"><span>الأكثر ربحية</span><b>62%</b></div>
+                        <div class="cs-sp-pill"><span>جمل البحث</span><b>26%</b></div>
+                        <div class="cs-sp-pill"><span>إعادة الاستهداف</span><b>12%</b></div>
+                    </div>
+                </div>
             `
         },
         "shopify": {
@@ -530,55 +482,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 { val: "24,000+", lbl: "طلب دولي منفذ" }
             ],
             svg: `
-                <svg viewBox="0 0 420 265" class="cs-illus-svg" role="img" aria-label="رسم توضيحي لتوسع متجر شوبيفاي عالمياً وتحقيق 3.02 مليون جنيه في 7 أيام">
-                    <defs>
-                        <linearGradient id="csCardBg3" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#0d2e57"/>
-                            <stop offset="100%" stop-color="#041529"/>
-                        </linearGradient>
-                    </defs>
-                    <rect x="6" y="6" width="408" height="253" rx="16" fill="#031428" stroke="rgba(128,218,251,0.22)"/>
-                    <rect x="6" y="6" width="408" height="34" rx="16" fill="rgba(128,218,251,0.06)"/>
-                    <circle cx="24" cy="23" r="4" fill="#34d399"/>
-                    <text x="35" y="27" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">شوبيفاي العالمي • قفزة 7 أيام</text>
-                    <rect x="310" y="13" width="90" height="20" rx="10" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)"/>
-                    <text x="355" y="26.5" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">£3.02M / أسبوع</text>
-
-                    <!-- Market Region Pills -->
-                    <rect x="22" y="54" width="118" height="44" rx="10" fill="url(#csCardBg3)" stroke="rgba(128,218,251,0.25)"/>
-                    <text x="81" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">السوق البريطاني</text>
-                    <text x="81" y="88" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">46% من المبيعات</text>
-
-                    <rect x="151" y="54" width="118" height="44" rx="10" fill="url(#csCardBg3)" stroke="rgba(128,218,251,0.25)"/>
-                    <text x="210" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">السوق الأمريكي</text>
-                    <text x="210" y="88" text-anchor="middle" fill="#80dafb" font-size="11" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">38% من المبيعات</text>
-
-                    <rect x="280" y="54" width="118" height="44" rx="10" fill="url(#csCardBg3)" stroke="rgba(128,218,251,0.25)"/>
-                    <text x="339" y="72" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="IBM Plex Sans Arabic, sans-serif">السوق الكندي</text>
-                    <text x="339" y="88" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">16% من المبيعات</text>
-
-                    <!-- 7-Day Daily Surge Bars -->
-                    <rect x="22" y="110" width="376" height="134" rx="12" fill="url(#csCardBg3)" stroke="rgba(128,218,251,0.28)"/>
-                    <text x="38" y="131" fill="#94a3b8" font-size="9.5" font-family="IBM Plex Sans Arabic, sans-serif">تدفق الطلبات اليومي خلال الـ 7 أيام</text>
-                    <text x="382" y="131" text-anchor="end" fill="#34d399" font-size="10" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">+24,000 طلب • تحويل 1.86%</text>
-
-                    <g fill="rgba(128,218,251,0.35)">
-                        <rect x="44" y="182" width="34" height="40" rx="5"/>
-                        <rect x="92" y="170" width="34" height="52" rx="5" fill="rgba(128,218,251,0.5)"/>
-                        <rect x="140" y="158" width="34" height="64" rx="5" fill="rgba(128,218,251,0.65)"/>
-                        <rect x="188" y="152" width="34" height="70" rx="5" fill="#80dafb"/>
-                        <rect x="236" y="144" width="34" height="78" rx="5" fill="#80dafb"/>
-                        <rect x="284" y="138" width="34" height="84" rx="5" fill="#34d399"/>
-                        <rect x="332" y="132" width="34" height="90" rx="5" fill="#34d399"/>
-                    </g>
-                    <text x="61" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 1</text>
-                    <text x="109" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 2</text>
-                    <text x="157" y="235" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 3</text>
-                    <text x="205" y="235" text-anchor="middle" fill="#80dafb" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 4</text>
-                    <text x="253" y="235" text-anchor="middle" fill="#80dafb" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 5</text>
-                    <text x="301" y="235" text-anchor="middle" fill="#34d399" font-size="8" font-family="IBM Plex Sans Arabic, sans-serif">يوم 6</text>
-                    <text x="349" y="235" text-anchor="middle" fill="#34d399" font-size="8" font-weight="700" font-family="IBM Plex Sans Arabic, sans-serif">يوم 7</text>
-                </svg>
+                <div class="cs-hybrid-stage">
+                    <img src="assets/images/sys-studio-growth.jpg" alt="توسع شوبيفاي العالمي" class="cs-stage-bg">
+                    <div class="cs-stage-scrim" aria-hidden="true"></div>
+                    <div class="cs-stage-top">
+                        <span>شوبيفاي العالمي • 7 أيام</span>
+                        <em>£3.02M</em>
+                    </div>
+                    <div class="cs-split-pills">
+                        <div class="cs-sp-pill"><span>بريطانيا</span><b class="emerald">46%</b></div>
+                        <div class="cs-sp-pill"><span>أمريكا</span><b>38%</b></div>
+                        <div class="cs-sp-pill"><span>كندا</span><b>16%</b></div>
+                    </div>
+                    <div class="cs-surge-bars" aria-label="نمو الطلبات على مدار 7 أيام">
+                        <div class="cs-sb-col"><i style="height: 40%;"></i><span>ي1</span></div>
+                        <div class="cs-sb-col"><i style="height: 52%;"></i><span>ي2</span></div>
+                        <div class="cs-sb-col"><i style="height: 64%;"></i><span>ي3</span></div>
+                        <div class="cs-sb-col"><i style="height: 74%;"></i><span>ي4</span></div>
+                        <div class="cs-sb-col"><i style="height: 82%;"></i><span>ي5</span></div>
+                        <div class="cs-sb-col peak"><i style="height: 91%;"></i><span>ي6</span></div>
+                        <div class="cs-sb-col peak"><i style="height: 100%;"></i><span>ي7</span></div>
+                    </div>
+                </div>
             `
         }
     };
@@ -1206,8 +1131,8 @@ document.addEventListener("DOMContentLoaded", () => {
         updateRoiCalculator();
     }
 
-    // Subtle mouse spotlight tracking on desktop cards
-    if (window.matchMedia("(pointer: fine)").matches) {
+    // Subtle mouse spotlight & 3D micro-tilt on desktop cards
+    if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.querySelectorAll(".glass-card, .platform-card, .package-card").forEach(card => {
             card.addEventListener("mousemove", (e) => {
                 const rect = card.getBoundingClientRect();
@@ -1215,5 +1140,32 @@ document.addEventListener("DOMContentLoaded", () => {
                 card.style.setProperty("--my", `${e.clientY - rect.top}px`);
             });
         });
+
+        document.querySelectorAll(".tilt-surface").forEach(el => {
+            el.addEventListener("mousemove", (e) => {
+                const r = el.getBoundingClientRect();
+                const rx = ((e.clientY - r.top) / r.height - 0.5) * -4;
+                const ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
+                el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            });
+            el.addEventListener("mouseleave", () => {
+                el.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+            });
+        });
+    }
+
+    // Smooth Scroll-Reveal Choreography
+    const revealTargets = document.querySelectorAll("section:not(#home) .section-header, .platform-card, .ba-card, .flywheel-box, .diagram-studio-card, .portfolio-studio-banner, .package-card, .roi-card");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        revealTargets.forEach(el => el.classList.add("reveal-ready"));
+        const revObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-revealed");
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealTargets.forEach(el => revObserver.observe(el));
     }
 });
