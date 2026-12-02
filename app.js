@@ -3,6 +3,14 @@
 // ==========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Always open on the Hero / Home section at the top unless a specific hash is targeted
+    if (!window.location.hash || window.location.hash === "#home") {
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+        }
+        window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
     // State management
     let activeCategory = "all";
     let filteredGridItems = [];
@@ -265,7 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================================================
     function initPdfViewer() {
         renderPdfThumbnails();
-        updatePdfSlide();
+        updatePdfSlide(false);
     }
 
     function renderPdfThumbnails() {
@@ -277,13 +285,13 @@ document.addEventListener("DOMContentLoaded", () => {
             
             thumb.addEventListener("click", () => {
                 currentPdfSlideIndex = index;
-                updatePdfSlide();
+                updatePdfSlide(true);
             });
             pdfThumbnails.appendChild(thumb);
         });
     }
 
-    function updatePdfSlide() {
+    function updatePdfSlide(shouldScrollThumb = false) {
         const slide = pdfSlidesData[currentPdfSlideIndex];
         if (!slide) return;
 
@@ -295,13 +303,15 @@ document.addEventListener("DOMContentLoaded", () => {
         pdfSlideTakeaway.textContent = slide.takeaway;
         pdfCurrentPage.textContent = currentPdfSlideIndex + 1;
 
-        // Highlight active thumbnail
+        // Highlight active thumbnail without ever scrolling the page vertically
         const thumbs = pdfThumbnails.querySelectorAll(".pdf-thumb");
         thumbs.forEach((t, i) => {
             if (i === currentPdfSlideIndex) {
                 t.classList.add("active");
-                // Scroll thumbnail into view smoothly
-                t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                if (shouldScrollThumb) {
+                    const targetLeft = t.offsetLeft - (pdfThumbnails.clientWidth / 2) + (t.clientWidth / 2);
+                    pdfThumbnails.scrollTo({ left: targetLeft, behavior: "smooth" });
+                }
             } else {
                 t.classList.remove("active");
             }
@@ -310,12 +320,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     pdfPrev.addEventListener("click", () => {
         currentPdfSlideIndex = (currentPdfSlideIndex - 1 + pdfSlidesData.length) % pdfSlidesData.length;
-        updatePdfSlide();
+        updatePdfSlide(true);
     });
 
     pdfNext.addEventListener("click", () => {
         currentPdfSlideIndex = (currentPdfSlideIndex + 1) % pdfSlidesData.length;
-        updatePdfSlide();
+        updatePdfSlide(true);
     });
 
     // ==========================================================================
