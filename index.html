@@ -61,7 +61,7 @@
         rel="stylesheet">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=7.0">
+    <link rel="stylesheet" href="style.css?v=8.0">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18137984256"></script>
@@ -102,6 +102,7 @@
 </head>
 
 <body>
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
 
     <!-- Ambient Gradients & Saudi Geometric Pattern -->
     <div class="ambient-glow bg-glow-1"></div>
@@ -380,6 +381,79 @@
                         <span class="eco-pill"><span class="eco-dot"></span> سناب شات للأعمال</span>
                         <span class="eco-pill"><span class="eco-dot"></span> تيك توك للتجارة</span>
                         <span class="eco-pill"><span class="eco-dot"></span> سمسا وأرامكس</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1E: INTERACTIVE SAUDI ROI & GROWTH CALCULATOR -->
+        <section id="roi-calculator" class="roi-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="saudi-eyebrow">⚡ حاسبة التوسع الفورية</div>
+                    <h2 class="section-title">احسب العائد المتوقع لمتجرك <span class="gradient-text">بالريال السعودي</span></h2>
+                    <p class="section-subtitle">اختر منصة متجرك وحدد ميزانيتك الشهرية لتكتشف حجم المبيعات المستهدف وخطة القنوات الأنسب لك.</p>
+                </div>
+
+                <div class="roi-card glass-card">
+                    <div class="roi-grid">
+                        <div class="roi-controls">
+                            <div class="roi-field">
+                                <label class="roi-label">1. اختر منصة متجرك:</label>
+                                <div class="roi-pill-group" id="roiPlatformGroup">
+                                    <button type="button" class="roi-pill active" data-platform="salla">سلة (Salla)</button>
+                                    <button type="button" class="roi-pill" data-platform="zid">زد (Zid)</button>
+                                    <button type="button" class="roi-pill" data-platform="shopify">شوبيفاي (Shopify)</button>
+                                </div>
+                            </div>
+
+                            <div class="roi-field">
+                                <div class="roi-slider-header">
+                                    <label class="roi-label" for="roiBudgetSlider">2. ميزانية الإعلانات الشهرية:</label>
+                                    <span class="roi-budget-readout" id="roiBudgetReadout" dir="ltr">25,000 SAR</span>
+                                </div>
+                                <input type="range" id="roiBudgetSlider" class="roi-slider" min="5000" max="200000" step="5000" value="25000">
+                                <div class="roi-presets">
+                                    <button type="button" class="roi-preset-btn" data-budget="10000">10,000 ريال</button>
+                                    <button type="button" class="roi-preset-btn active" data-budget="25000">25,000 ريال</button>
+                                    <button type="button" class="roi-preset-btn" data-budget="50000">50,000 ريال</button>
+                                    <button type="button" class="roi-preset-btn" data-budget="100000">100,000 ريال</button>
+                                </div>
+                            </div>
+
+                            <div class="roi-field">
+                                <label class="roi-label">3. مرحلة المتجر الحالية:</label>
+                                <div class="roi-pill-group" id="roiStageGroup">
+                                    <button type="button" class="roi-pill" data-stage="launch">انطلاقة جديدة</button>
+                                    <button type="button" class="roi-pill active" data-stage="growth">نمو واستقرار</button>
+                                    <button type="button" class="roi-pill" data-stage="scale">توسع قوي (Scale)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="roi-output">
+                            <div class="roi-output-top">
+                                <span class="roi-output-badge">تقدير الأداء المستهدف شهرياً</span>
+                                <div class="roi-rev-value" id="roiEstRevenue" dir="ltr">100,000 - 150,000 SAR</div>
+                                <p class="roi-output-sub">صافي مبيعات مستهدفة بناءً على متوسط أداء حملاتنا</p>
+                            </div>
+
+                            <div class="roi-stats-mini">
+                                <div class="roi-mini-box">
+                                    <span class="roi-mini-lbl">متوسط العائد (ROAS)</span>
+                                    <strong class="roi-mini-val" id="roiEstRoas" dir="ltr">4.0x - 6.0x</strong>
+                                </div>
+                                <div class="roi-mini-box">
+                                    <span class="roi-mini-lbl">مزيج القنوات المقترح</span>
+                                    <strong class="roi-mini-val" id="roiChannels">سناب + تيك توك + جوجل</strong>
+                                </div>
+                            </div>
+
+                            <a href="#getting-started" class="btn btn-primary btn-block" id="roiApplyBtn">
+                                اطلب خطة تحقيق هذه الأرقام لمتجرك مجاناً ↗
+                            </a>
+                            <p class="roi-disclaimer">* أرقام استرشادية مبنية على نتائجنا السابقة في السوق السعودي وتعتمد على هامش الربح وجاهزية المنتج.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -737,12 +811,105 @@
             </div>
         </section>
 
+        <!-- SECTION 6B: CONVERSION PACKAGES -->
+        <section id="packages" class="packages-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="saudi-eyebrow">🚀 باقات واضحة لسرعة اتخاذ القرار</div>
+                    <h2 class="section-title">اختر مسار الشراكة المناسب لمتجرك</h2>
+                    <p class="section-subtitle">سواء كنت تريد فحص متجرك وإصلاح التتبع، أو تسليم إدارة النمو والإعلانات بالكامل لفريقنا.</p>
+                </div>
+
+                <div class="packages-grid">
+                    <!-- Package 1 -->
+                    <div class="package-card glass-card">
+                        <div class="pkg-head">
+                            <span class="pkg-tag">التأسيس والتحويل</span>
+                            <h3>باقة فحص وتطوير المتجر (CRO)</h3>
+                            <p>مثالية للمتاجر التي تصرف على الإعلانات وتعاني من ضعف التحويل أو مشاكل البيكسل.</p>
+                        </div>
+                        <ul class="pkg-list">
+                            <li>✓ فحص شامل لتجربة المستخدم في سلة / زد / شوبيفاي</li>
+                            <li>✓ إصلاح وربط Server-Side CAPI &amp; GTM بدقة 100%</li>
+                            <li>✓ تحسين صفحات المنتجات والدفع بمدى و Apple Pay وتابي</li>
+                            <li>✓ خطة رفع متوسط السلة (Bundles &amp; Upsell)</li>
+                        </ul>
+                        <button type="button" class="btn btn-secondary btn-block pkg-cta-btn" data-pkg-service="cro-audit">
+                            اطلب فحص وتطوير متجرك
+                        </button>
+                    </div>
+
+                    <!-- Package 2 (Featured) -->
+                    <div class="package-card glass-card package-featured">
+                        <div class="pkg-popular-ribbon">الأكثر طلباً في السعودية 🔥</div>
+                        <div class="pkg-head">
+                            <span class="pkg-tag">شريك النمو المتكامل</span>
+                            <h3>باقة إدارة التوسع الشاملة (A-Z)</h3>
+                            <p>نتولى إدارة ميزانياتك الإعلانية وتحسين متجرك بشكل مستمر لمضاعفة صافي الأرباح.</p>
+                        </div>
+                        <ul class="pkg-list">
+                            <li>✓ إدارة إعلانات سناب شات، تيك توك، ميتا وجوجل PMax</li>
+                            <li>✓ اختبارات مستمرة للكرييتف وتوجيه الصرف نحو الأعلى ربحاً</li>
+                            <li>✓ تحسين مستمر لمسارات التحويل على سلة وزد وشوبيفاي</li>
+                            <li>✓ تقارير أسبوعية واضحة بالأرقام وتواصل مباشر عبر واتساب</li>
+                        </ul>
+                        <button type="button" class="btn btn-primary btn-block pkg-cta-btn" data-pkg-service="full-management">
+                            ابدأ خطة التوسع مع فريقنا الآن ↗
+                        </button>
+                    </div>
+
+                    <!-- Package 3 -->
+                    <div class="package-card glass-card">
+                        <div class="pkg-head">
+                            <span class="pkg-tag">الإشراف التنفيذي</span>
+                            <h3>باقة الاستشارات والإشراف الشهري</h3>
+                            <p>مخصصة للعلامات التجارية التي لديها فريق داخلي وتحتاج توجيهاً استراتيجياً أسبوعياً.</p>
+                        </div>
+                        <ul class="pkg-list">
+                            <li>✓ جلسات مراجعة أسبوعية لحسابات الإعلانات والمتجر</li>
+                            <li>✓ بناء خطط المواسم السعودية (رمضان، العيد، اليوم الوطني، الجمعة البيضاء)</li>
+                            <li>✓ تدقيق الكرييتف وهياكل الحملات قبل ضخ الميزانيات</li>
+                            <li>✓ أولوية الدعم والاستشارة المباشرة للقرارات التسويقية</li>
+                        </ul>
+                        <button type="button" class="btn btn-secondary btn-block pkg-cta-btn" data-pkg-service="advisory">
+                            احجز باقة الإشراف الشهري
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- SECTION 7: MULTI-STEP DISCOVERY FORM (START NOW) -->
         <section id="getting-started" class="getting-started-section">
             <div class="container">
                 <div class="section-header text-center">
                     <h2 class="section-title">جاهز لمضاعفة مبيعات متجرك 10 أضعاف؟</h2>
                     <p class="section-subtitle">عبّئ نموذج الاستشارة السريع أدناه، وسيقوم فريقنا بفحص متجرك على سلة أو زد أو شوبيفاي وإعداد خطة النمو الخاصة بك.</p>
+                </div>
+
+                <!-- 3-Step Decision Roadmap -->
+                <div class="decision-roadmap">
+                    <div class="roadmap-step">
+                        <span class="roadmap-num">01</span>
+                        <div>
+                            <h4>تدقيق مجاني خلال 24 ساعة</h4>
+                            <p>نفحص متجرك وحساباتك الإعلانية مجاناً بدون أي التزام مسبق.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <span class="roadmap-num">02</span>
+                        <div>
+                            <h4>تقرير فرص الربح السريعة</h4>
+                            <p>نحدد أسباب هدر الميزانية ونوضح لك خطة مضاعفة الـ ROAS.</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-step">
+                        <span class="roadmap-num">03</span>
+                        <div>
+                            <h4>انطلاقة وتنفيذ فوري</h4>
+                            <p>نبدأ التفعيل والمتابعة الأسبوعية بشفافية كاملة في الأرقام.</p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="multi-step-form-container glass-card">
@@ -823,7 +990,72 @@
                     <div class="form-success-message" id="formSuccessMessage" style="display: none;">
                         <div class="success-icon">✓</div>
                         <h3>تم استلام طلبك بنجاح!</h3>
-                        <p>سيقوم فريق SYS For Marketing بمراجعة متجرك وحساباتك الإعلانية، وسنتواصل معك عبر الواتساب أو البريد خلال 24 ساعة لتحديد موعد جلسة النمو.</p>
+                        <p>سيقوم فريق SYS For Marketing بمراجعة متجرك وحساباتك الإعلانية، وسنتواصل معك خلال 24 ساعة. يمكنك أيضاً إرسال ملخص بياناتك مباشرة لواتساب الفريق لسرعة البدء:</p>
+                        <a href="https://wa.me/9660591414070" target="_blank" id="discoveryWhatsAppLink" class="btn btn-primary" style="margin-top: 1.25rem;">
+                            إرسال ملخص الطلب فوراً عبر واتساب 💬
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7A: SAUDI FAQ ACCORDION -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="section-title">أسئلة شائعة قبل البدء معنا</h2>
+                    <p class="section-subtitle">إجابات واضحة ومباشرة على أكثر الأسئلة التي يطرحها أصحاب المتاجر السعودية.</p>
+                </div>
+
+                <div class="faq-list" id="faqList">
+                    <div class="faq-item active">
+                        <button type="button" class="faq-question">
+                            <span>هل تديرون متاجر سلة وزد بالكامل أم الإعلانات فقط؟</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>ندير المنظومة كاملة معاً: نراجع ونحسّن صفحات المنتجات وتدفق الدفع (مدى، Apple Pay، تابي وتمارا) على سلة وزد وشوبيفاي، ونربط التتبع الدقيق CAPI، ثم ندير ونوسّع الحملات الإعلانية عبر سناب شات وتيك توك وميتا وجوجل.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>ما الميزانية الإعلانية المناسبة للبدء في السوق السعودي؟</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>يمكن البدء من 7,500 إلى 15,000 ريال شهرياً لاختبار الزوايا الإعلانية وبناء البيانات، بينما تبدأ متاجر النمو القوي (Scaling) عادةً من 25,000 ريال فأكثر شهرياً مع توجيه الصرف نحو القنوات الأعلى ربحية.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>متى نبدأ في رؤية تحسن فعلي في المبيعات والعائد (ROAS)؟</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>خلال الأسبوع الأول نُصلح التتبع ومسار التحويل في المتجر ونطلق الاختبارات المنظمة، وغالباً تبدأ المؤشرات الأولية والتحسن الملحوظ في الطلبات وتكلفة الاستحواذ خلال 14 إلى 30 يوماً حسب طبيعة المنتج.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>هل الحسابات الإعلانية تبقى ملكي بالكامل؟</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>نعم 100%؛ جميع الحسابات الإعلانية والبكسلات وبيانات العملاء تبقى تحت ملكيتك وتحكمك الكامل، ونعمل بشفافية تامة من داخل مديري الإعلانات الخاصين بمتجرك.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>هل أنتم منشأة موثقة وهل يوجد عقد واضح؟</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>نعم، شركة SYS للتسويق موثّقة لدى المركز السعودي للأعمال، ونعمل وفق اتفاقيات واضحة تحدد نطاق العمل ومؤشرات الأداء (KPIs) وتقارير أسبوعية منتظمة.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1020,17 +1252,26 @@
             <div class="modal-success-message" id="modalSuccessMessage" style="display: none;">
                 <div class="success-icon">✓</div>
                 <h3>تم استلام طلبك!</h3>
-                <p>شكراً لتواصلك مع فريق SYS For Marketing. سنراجع بيانات متجرك ونتواصل معك عبر الواتساب لتدشين خطة الفحص والنمو.</p>
+                <p>شكراً لتواصلك مع فريق SYS For Marketing. سنراجع بيانات متجرك مباشرة. أرسل الطلب الآن لواتساب الفريق لتأكيد الأولوية:</p>
+                <a href="https://wa.me/9660591414070" target="_blank" id="modalWhatsAppLink" class="btn btn-primary btn-block" style="margin-top: 1.25rem;">
+                    متابعة الطلب عبر واتساب الآن 💬
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- Inject Portfolio Data -->
-    <script src="portfolio_data.js?v=7.0"></script>
-    <!-- Custom Application JS -->
-    <script src="app.js?v=8.0"></script>
+    <!-- Sticky Mobile Conversion Bar -->
+    <div class="mobile-sticky-cta" id="mobileStickyCta">
+        <a href="#getting-started" class="sticky-cta-primary">احجز تدقيق مجاني ⚡</a>
+        <a href="https://wa.me/9660591414070?text=السلام عليكم فريق SYS For Marketing، حاب أستفسر عن باقات نمو المتاجر..." target="_blank" class="sticky-cta-wa">واتساب مباشر</a>
+    </div>
 
-    <script src="whatsapp-widget.js?v=9"></script>
+    <!-- Inject Portfolio Data -->
+    <script src="portfolio_data.js?v=8.0"></script>
+    <!-- Custom Application JS -->
+    <script src="app.js?v=9.0"></script>
+
+    <script src="whatsapp-widget.js?v=10"></script>
 </body>
 
 </html>

@@ -248,8 +248,8 @@ document.addEventListener('DOMContentLoaded', () => {
         /* Mobile adjustment */
         @media (max-width: 768px) {
             .wa-widget-container {
-                bottom: 18px;
-                right: 16px;
+                bottom: 84px;
+                right: 14px;
             }
             .wa-trigger-btn {
                 width: 50px;

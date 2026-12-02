@@ -614,28 +614,53 @@ document.addEventListener("DOMContentLoaded", () => {
             nextStepBtn.textContent = "جاري الإرسال...";
             nextStepBtn.disabled = true;
 
+            const brandName = document.getElementById('brandName').value.trim();
+            const brandUrl = document.getElementById('brandUrl').value.trim();
+            const brandRevSel = document.getElementById('brandRev');
+            const brandSpendSel = document.getElementById('brandSpend');
+            const brandEmail = document.getElementById('brandEmail').value.trim();
+            const brandWhatsApp = document.getElementById('brandWhatsApp').value.trim();
+            const brandBottleneck = document.getElementById('brandBottleneck').value.trim();
+
+            const revLabel = brandRevSel.options[brandRevSel.selectedIndex]?.text || brandRevSel.value;
+            const spendLabel = brandSpendSel.options[brandSpendSel.selectedIndex]?.text || brandSpendSel.value;
+
+            const waText = [
+                "السلام عليكم فريق SYS For Marketing، أرسلت طلب تدقيق ونمو عبر الموقع:",
+                `- الاسم / المتجر: ${brandName}`,
+                `- الرابط: ${brandUrl}`,
+                `- المبيعات الشهرية: ${revLabel}`,
+                `- ميزانية الإعلانات: ${spendLabel}`,
+                `- البريد: ${brandEmail}`,
+                `- الجوال: ${brandWhatsApp}`,
+                brandBottleneck ? `- أبرز تحدي: ${brandBottleneck}` : ""
+            ].filter(Boolean).join("\n");
+
+            const waLink = document.getElementById("discoveryWhatsAppLink");
+            if (waLink) {
+                waLink.href = `https://wa.me/9660591414070?text=${encodeURIComponent(waText)}`;
+            }
+
             const formData = new FormData();
-            formData.append("_subject", "New Discovery Form Submission (Portfolio)");
-            formData.append("Brand Name", document.getElementById('brandName').value);
-            formData.append("Website", document.getElementById('brandUrl').value);
-            formData.append("Monthly Revenue", document.getElementById('brandRev').value);
-            formData.append("Ad Spend", document.getElementById('brandSpend').value);
-            formData.append("Email", document.getElementById('brandEmail').value);
-            formData.append("WhatsApp", document.getElementById('brandWhatsApp').value);
-            formData.append("Bottleneck", document.getElementById('brandBottleneck').value);
+            formData.append("_subject", "New Discovery Form Submission (thesys.sa)");
+            formData.append("Brand Name", brandName);
+            formData.append("Website", brandUrl);
+            formData.append("Monthly Revenue", revLabel);
+            formData.append("Ad Spend", spendLabel);
+            formData.append("Email", brandEmail);
+            formData.append("WhatsApp", brandWhatsApp);
+            formData.append("Bottleneck", brandBottleneck);
 
             fetch('/api/submit-form', {
                 method: 'POST',
                 body: formData,
                 headers: { 'Accept': 'application/json' }
-            }).then(() => {
+            }).catch(() => {
+                // Static hosting fallback: WhatsApp handoff CTA is shown cleanly
+            }).finally(() => {
                 discoveryForm.style.display = "none";
                 document.querySelector(".form-progress").style.display = "none";
                 formSuccessMessage.style.display = "block";
-            }).catch(err => {
-                console.error(err);
-                alert("حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.");
-            }).finally(() => {
                 nextStepBtn.textContent = "إرسال طلب الاستشارة المجانية";
                 nextStepBtn.disabled = false;
             });
@@ -730,28 +755,186 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.textContent = "جاري الإرسال...";
         btn.disabled = true;
 
+        const hireName = document.getElementById('hireName').value.trim();
+        const hireWebsite = document.getElementById('hireWebsite').value.trim();
+        const hireBudgetSel = document.getElementById('hireBudget');
+        const hireServiceSel = document.getElementById('hireService');
+        const hireEmail = document.getElementById('hireEmail').value.trim();
+        const hireWhatsApp = document.getElementById('hireWhatsApp').value.trim();
+
+        const budgetLabel = hireBudgetSel.options[hireBudgetSel.selectedIndex]?.text || hireBudgetSel.value;
+        const serviceLabel = hireServiceSel.options[hireServiceSel.selectedIndex]?.text || hireServiceSel.value;
+
+        const waMsg = [
+            "السلام عليكم فريق SYS For Marketing، أرغب بالتعاقد معكم:",
+            `- الاسم: ${hireName}`,
+            `- رابط المتجر: ${hireWebsite}`,
+            `- نوع الشراكة: ${serviceLabel}`,
+            `- الميزانية المستهدفة: ${budgetLabel}`,
+            `- البريد: ${hireEmail}`,
+            `- الجوال: ${hireWhatsApp}`
+        ].join("\n");
+
+        const modalWaLink = document.getElementById("modalWhatsAppLink");
+        if (modalWaLink) {
+            modalWaLink.href = `https://wa.me/9660591414070?text=${encodeURIComponent(waMsg)}`;
+        }
+
         const formData = new FormData();
-        formData.append("_subject", "New Hire Us Application (Portfolio)");
-        formData.append("Name", document.getElementById('hireName').value);
-        formData.append("Website", document.getElementById('hireWebsite').value);
-        formData.append("Monthly Budget", document.getElementById('hireBudget').value);
-        formData.append("Service", document.getElementById('hireService').value);
-        formData.append("Email", document.getElementById('hireEmail').value);
-        formData.append("WhatsApp", document.getElementById('hireWhatsApp').value);
+        formData.append("_subject", "New Hire Us Application (thesys.sa)");
+        formData.append("Name", hireName);
+        formData.append("Website", hireWebsite);
+        formData.append("Monthly Budget", budgetLabel);
+        formData.append("Service", serviceLabel);
+        formData.append("Email", hireEmail);
+        formData.append("WhatsApp", hireWhatsApp);
 
         fetch('/api/submit-form', {
             method: 'POST',
             body: formData,
             headers: { 'Accept': 'application/json' }
-        }).then(() => {
+        }).catch(() => {
+            // Static hosting fallback: WhatsApp handoff CTA is shown cleanly
+        }).finally(() => {
             hireMeForm.style.display = "none";
             modalSuccessMessage.style.display = "block";
-        }).catch(err => {
-            console.error(err);
-            alert("حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.");
-        }).finally(() => {
             btn.textContent = originalText;
             btn.disabled = false;
         });
     });
+
+    // ==========================================================================
+    // CONVERSION UX: SCROLL PROGRESS, STICKY MOBILE CTA, ROI CALCULATOR, PACKAGES & FAQ
+    // ==========================================================================
+    const scrollProgressBar = document.getElementById("scrollProgressBar");
+    const mobileStickyCta = document.getElementById("mobileStickyCta");
+
+    window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgressBar && docHeight > 0) {
+            const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+            scrollProgressBar.style.width = `${pct}%`;
+        }
+        if (mobileStickyCta) {
+            if (scrollTop > 320) {
+                mobileStickyCta.classList.add("visible");
+            } else {
+                mobileStickyCta.classList.remove("visible");
+            }
+        }
+    }, { passive: true });
+
+    // Package CTA buttons -> open Hire Modal with matching service pre-selected
+    document.querySelectorAll(".pkg-cta-btn").forEach(pkgBtn => {
+        pkgBtn.addEventListener("click", () => {
+            const serviceVal = pkgBtn.getAttribute("data-pkg-service");
+            openModal();
+            const serviceSelect = document.getElementById("hireService");
+            if (serviceSelect && serviceVal) {
+                serviceSelect.value = serviceVal;
+            }
+        });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-question").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const item = btn.closest(".faq-item");
+            const wasActive = item.classList.contains("active");
+            document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("active"));
+            if (!wasActive) {
+                item.classList.add("active");
+            }
+        });
+    });
+
+    // Interactive Saudi ROI Calculator
+    const roiSlider = document.getElementById("roiBudgetSlider");
+    const roiReadout = document.getElementById("roiBudgetReadout");
+    const roiEstRevenue = document.getElementById("roiEstRevenue");
+    const roiEstRoas = document.getElementById("roiEstRoas");
+    const roiChannels = document.getElementById("roiChannels");
+    const roiApplyBtn = document.getElementById("roiApplyBtn");
+
+    if (roiSlider) {
+        let roiPlatform = "salla";
+        let roiStage = "growth";
+
+        const channelMap = {
+            salla: "سناب شات + تيك توك + جوجل PMax",
+            zid: "سناب شات + كتالوج زد + ميتا",
+            shopify: "ميتا + جوجل PMax + تيك توك"
+        };
+
+        const roasBenchmarks = {
+            launch: [3.2, 4.8],
+            growth: [4.2, 6.4],
+            scale: [5.0, 7.8]
+        };
+
+        function updateRoiCalculator() {
+            const budget = Number(roiSlider.value);
+            roiReadout.textContent = `${budget.toLocaleString("en-US")} SAR`;
+
+            const [minRoas, maxRoas] = roasBenchmarks[roiStage] || [4.0, 6.0];
+            const minRev = Math.round(budget * minRoas);
+            const maxRev = Math.round(budget * maxRoas);
+
+            roiEstRevenue.textContent = `${minRev.toLocaleString("en-US")} - ${maxRev.toLocaleString("en-US")} SAR`;
+            roiEstRoas.textContent = `${minRoas.toFixed(1)}x - ${maxRoas.toFixed(1)}x`;
+            roiChannels.textContent = channelMap[roiPlatform] || channelMap.salla;
+
+            document.querySelectorAll(".roi-preset-btn").forEach(b => {
+                b.classList.toggle("active", Number(b.getAttribute("data-budget")) === budget);
+            });
+        }
+
+        document.querySelectorAll("#roiPlatformGroup .roi-pill").forEach(pill => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#roiPlatformGroup .roi-pill").forEach(p => p.classList.remove("active"));
+                pill.classList.add("active");
+                roiPlatform = pill.getAttribute("data-platform");
+                updateRoiCalculator();
+            });
+        });
+
+        document.querySelectorAll("#roiStageGroup .roi-pill").forEach(pill => {
+            pill.addEventListener("click", () => {
+                document.querySelectorAll("#roiStageGroup .roi-pill").forEach(p => p.classList.remove("active"));
+                pill.classList.add("active");
+                roiStage = pill.getAttribute("data-stage");
+                updateRoiCalculator();
+            });
+        });
+
+        document.querySelectorAll(".roi-preset-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                roiSlider.value = btn.getAttribute("data-budget");
+                updateRoiCalculator();
+            });
+        });
+
+        roiSlider.addEventListener("input", updateRoiCalculator);
+
+        if (roiApplyBtn) {
+            roiApplyBtn.addEventListener("click", () => {
+                const budget = Number(roiSlider.value);
+                const spendSelect = document.getElementById("brandSpend");
+                if (spendSelect) {
+                    if (budget < 7500) spendSelect.value = "under-7.5k";
+                    else if (budget <= 35000) spendSelect.value = "7.5k-35k";
+                    else if (budget <= 110000) spendSelect.value = "35k-110k";
+                    else spendSelect.value = "over-110k";
+                }
+                const bottleneckBox = document.getElementById("brandBottleneck");
+                if (bottleneckBox && !bottleneckBox.value.trim()) {
+                    const platformNames = { salla: "سلة", zid: "زد", shopify: "شوبيفاي" };
+                    bottleneckBox.value = `أرغب في خطة نمو لمتجري على منصة ${platformNames[roiPlatform]} بميزانية شهرية تقريبية ${budget.toLocaleString("en-US")} ريال.`;
+                }
+            });
+        }
+
+        updateRoiCalculator();
+    }
 });
